@@ -1,0 +1,129 @@
+/* =========================================================================
+   CONFIGURACIÓN DEL SITIO
+   Edita aquí textos, etiquetas, avatar, fotos del collage y contacto.
+   Los valores marcados con  ⚠ REEMPLAZAR  son temporales.
+   ========================================================================= */
+window.SITE = {
+  name: 'Javier Velásquez',
+  role: 'Art Director / Graphic Designer',
+
+  /* Avatar: el GIF se reproduce en loop. La versión estática se usa cuando
+     el sistema pide "movimiento reducido". */
+  avatar: {
+    gif: 'assets/gif/avatar.gif',           // ⚠ REEMPLAZAR por tu GIF
+    still: 'assets/gif/avatar-static.png',  // ⚠ REEMPLAZAR (primer frame en PNG/WebP)
+    alt: 'Avatar ilustrado de Javier Velásquez'
+  },
+
+  /* Etiquetas con física del HERO. color: green | yellow | purple | orange | lime | pink | teal | red */
+  tags: [
+    { text: 'Art Direction',     color: 'yellow' },
+    { text: 'Branding',          color: 'lime'   },
+    { text: 'Motion Graphics',   color: 'green'  },
+    { text: 'Creative Strategy', color: 'purple' },
+    { text: 'Visual Identity',   color: 'orange' },
+    { text: 'Digital Design',    color: 'pink'   },
+    { text: 'Audiovisual',       color: 'teal'   },
+    { text: 'Web Design',        color: 'red'    }
+  ],
+
+  /* PROYECTOS DESDE BEHANCE
+     1. Pon tu usuario (el de behance.net/USUARIO).
+     2. Ejecuta:  node tools/behance-sync.mjs
+     3. Se generan js/projects.behance.js y las imágenes en las carpetas assets/projects/behance-ID
+     mode: 'append'  → tus proyectos manuales primero y luego los de Behance
+           'prepend' → primero los de Behance
+           'replace' → solo los de Behance (ignora js/projects.js)
+           'off'     → no mostrar los de Behance */
+  behance: {
+    username: 'javierV',             // behance.net/javierV
+    mode: 'replace',                 // solo Behance (los de js/projects.js eran temporales)
+    defaultCategory: '',             // categoría si Behance no la entrega ('' = sin etiqueta)
+    extra: [],                       // URLs de proyectos sueltos: ['https://www.behance.net/gallery/123/Nombre']
+    /* Ajustes por proyecto (clave = behanceId, aparece en js/projects.behance.js):
+       '123456': { category: 'Branding', color: 'pink', title: 'Otro título', client: 'Marca', year: '2024', hidden: true } */
+    overrides: {
+      '188716521': { category: 'Estrategia', client: 'El País' },          // Un País con Contexto
+      '235368017': { category: 'Imagen', client: 'Radioacktiva', color: 'purple' },       // Maratón del Gallo
+      '197957295': { category: 'Estrategia', client: 'Refisal' }           // On fire Refisal
+    }
+  },
+
+  /* BASURERO del hero: cuántos elementos aguanta antes de explotar.
+     (no puede ser mayor que el total de etiquetas + círculos) */
+  bin: { enabled: true, capacity: 10 },
+
+  /* Círculos de HABILIDADES (misma física que las etiquetas).
+     Al agarrarlos muestran el % de manejo.
+     level: 0–100   ⚠ REEMPLAZAR por tus porcentajes reales (los actuales son de ejemplo)
+     icon disponibles: illustrator, photoshop, aftereffects, premiere, indesign, lightroom, xd,
+       creativecloud, adobe, figma, blender, cinema4d, vscode, powerpoint, canva, notion,
+       camera, pen, motion
+     color: green | yellow | purple | orange | lime | pink | teal | red */
+  skills: [
+    { name: 'Illustrator',    icon: 'illustrator',   level: 95, color: 'orange' },
+    { name: 'Photoshop',      icon: 'photoshop',     level: 90, color: 'teal'   },
+    { name: 'After Effects',  icon: 'aftereffects',  level: 85, color: 'purple' },
+    { name: 'Premiere Pro',   icon: 'premiere',      level: 80, color: 'pink'   },
+    { name: 'InDesign',       icon: 'indesign',      level: 80, color: 'red'    },
+    { name: 'Lightroom',      icon: 'lightroom',     level: 75, color: 'teal'   },
+    { name: 'Adobe XD',       icon: 'xd',            level: 70, color: 'pink'   },
+    { name: 'Creative Cloud', icon: 'creativecloud', level: 90, color: 'red'    },
+    { name: 'Suite Adobe',    icon: 'adobe',         level: 90, color: 'yellow' },
+    { name: 'Figma',          icon: 'figma',         level: 90, color: 'green'  },
+    { name: 'Blender',        icon: 'blender',       level: 60, color: 'orange' },
+    { name: 'Cinema 4D',      icon: 'cinema4d',      level: 55, color: 'lime'   },
+    { name: 'VS Code',        icon: 'vscode',        level: 50, color: 'teal'   },
+    { name: 'PowerPoint',     icon: 'powerpoint',    level: 85, color: 'orange' },
+    { name: 'Canva',          icon: 'canva',         level: 85, color: 'lime'   },
+    { name: 'Fotografía',     icon: 'camera',        level: 80, color: 'yellow' },
+    { name: 'Copywriting',    icon: 'pen',           level: 75, color: 'purple' }
+  ],
+
+  /* SOBRE MÍ — texto tomado de tu diseño de referencia. Edítalo libremente. */
+  about: {
+    intro: [
+      'Soy diseñador de producto integral con 5 años de experiencia en agencias, empresas y trabajos ocasionales como freelance.',
+      'He trabajado en sitios web, plataformas SaaS, aplicaciones móviles, paneles de control y sistemas de diseño. Suelo situarme entre la lógica de la experiencia de usuario (UX) y el diseño de la interfaz de usuario (UI): me gusta descubrir cómo deberían funcionar las cosas, qué las hace confusas y cómo convertirlas en algo claro y fácil de usar.'
+    ],
+    blocks: [
+      { title: 'En mi puesto actual', text: 'Trabajo principalmente con herramientas B2B complejas, con flujos de trabajo densos, casos excepcionales, regulaciones y compensaciones. Estos productos suelen considerarse simplemente funcionales, pero creo que merecen el mismo cuidado, claridad y acabado visual que cualquier producto orientado al consumidor.' },
+      { title: 'Mi proceso', text: 'Normalmente empiezo haciendo muchas preguntas e intentando comprender qué es lo que realmente causa el problema antes de pasar a las pantallas. Me gusta mapear cómo se conectan las cosas, encontrar dónde se rompe el flujo y probar los puntos débiles antes de que los usuarios los encuentren. Pensar demasiado resulta útil aquí :)' },
+      { title: 'Cuando no estoy diseñando', text: 'Normalmente me encontrarás dibujando, planeando mi próximo viaje, siguiendo los chismes de famosos (mi placer culpable).' }
+    ],
+    disciplines: [
+      { text: 'Dirección de arte',      color: 'yellow' },
+      { text: 'Branding',               color: 'lime'   },
+      { text: 'Motion graphics',        color: 'green'  },
+      { text: 'Estrategia creativa',    color: 'purple' },
+      { text: 'Producción audiovisual', color: 'orange' },
+      { text: 'Diseño web',             color: 'pink'   }
+    ],
+    /* Collage: x, y y w en % del contenedor; rotate en grados; depth = intensidad de parallax.
+       Coloca tus fotos en assets/about/ y cambia src. */
+    photos: [
+      { src: 'assets/about/foto-01.svg', alt: 'Foto personal 1 (temporal)', x: 0,  y: 0,  w: 58, ratio: '87/100', rotate: -3,  depth: 0.6, caption: '' },
+      { src: 'assets/about/foto-02.svg', alt: 'Foto personal 2 (temporal)', x: 42, y: 15, w: 58, ratio: '87/100', rotate: 2.5, depth: 1.0, caption: '' },
+      { src: 'assets/about/foto-03.svg', alt: 'Foto personal 3 (temporal)', x: 0,  y: 46, w: 58, ratio: '87/100', rotate: -1.5,depth: 0.8, caption: '' },
+      { src: 'assets/about/foto-04.svg', alt: 'Foto personal 4 (temporal)', x: 42, y: 61, w: 58, ratio: '87/100', rotate: 3,   depth: 1.2, caption: '' }
+    ]
+  },
+
+  /* CONTACTO */
+  contact: {
+    heading: 'Construyamos juntos',
+    email: 'tu-correo@ejemplo.com',   // ⚠ REEMPLAZAR — también es el destino del formulario
+    /* Si usas un servicio de formularios (Formspree, Getform…), pega aquí su URL.
+       Vacío = el formulario abre el cliente de correo con el mensaje redactado. */
+    formEndpoint: '',
+    /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
+    cv: 'assets/cv/cv-javier-velasquez.pdf',   // ⚠ el PDF actual es temporal
+    /* Redes: icon = linkedin | whatsapp | instagram | behance | dribbble | x. url vacía = no se muestra */
+    socials: [
+      { label: 'LinkedIn',  icon: 'linkedin',  url: 'https://www.linkedin.com/in/tu-usuario' }, // ⚠ REEMPLAZAR
+      { label: 'WhatsApp',  icon: 'whatsapp',  url: 'https://wa.me/000000000000' },             // ⚠ REEMPLAZAR
+      { label: 'Instagram', icon: 'instagram', url: '' },
+      { label: 'Behance',   icon: 'behance',   url: '' }
+    ]
+  }
+};

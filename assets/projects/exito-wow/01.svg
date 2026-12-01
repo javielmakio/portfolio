@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#151515" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#16A9C1"/><rect width="100%" height="100%" fill="url(#g)"/>
+<path d="M0 0L1600 1000M1600 0L0 1000" stroke="#151515" stroke-opacity=".14" stroke-width="2"/>
+<rect x="28" y="28" width="1544" height="944" fill="none" stroke="#151515" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="56" y="888" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="75" fill="#151515">Éxito wow! — 01</text>
+<text x="56" y="934" font-family="Helvetica, Arial, sans-serif" font-size="32" letter-spacing="4" fill="#151515" fill-opacity=".7">GALERÍA · IMAGEN TEMPORAL</text>
+</svg>
