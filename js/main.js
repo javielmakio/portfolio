@@ -599,6 +599,42 @@
 
   /* Profundidad del hero: el bloque del nombre y el avatar se inclina en 3D
      y cada capa se desplaza distinto según el cursor (parallax). */
+  /* Desenfoque al hacer scroll: la sección que sale por arriba se desenfoca y la
+     que entra por abajo llega desenfocada y se aclara. Solo se aplica filtro en
+     las zonas de transición; el resto del tiempo no hay ningún efecto activo. */
+  function initScrollBlur() {
+    if (reduced()) return;
+    const secs = $$('main > section');
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const maxScroll = document.documentElement.scrollHeight - vh;
+      const left = Math.max(0, maxScroll - window.scrollY);       // cuánto se puede bajar aún
+      const max = window.innerWidth < 640 ? 4 : 7;                 // px de desenfoque máximo
+      secs.forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        const out = clamp01((vh * 0.55 - r.bottom) / (vh * 0.55));           // saliendo por arriba
+        const target = Math.max(vh * 0.3, r.top - left);                      // donde llegará a quedar
+        const inn = clamp01((r.top - target) / (vh * 0.7));                   // entrando por abajo
+        const visible = r.bottom > 0 && r.top < vh;
+        const t = visible ? Math.max(out, inn) : 0;
+        if (t < 0.01) {
+          if (sec.dataset.blur) { sec.style.filter = ''; sec.style.opacity = ''; delete sec.dataset.blur; }
+          return;
+        }
+        const e = t * t * (3 - 2 * t);
+        sec.style.filter = `blur(${(e * max).toFixed(2)}px)`;
+        sec.style.opacity = (1 - e * 0.35).toFixed(3);
+        sec.dataset.blur = '1';
+      });
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   function initHeroDepth() {
     const hero = $('#home');
     const stage = $('.hero__stage');
@@ -657,6 +693,7 @@
     fillContent();
     initMesh();
     initHeroDepth();
+    initScrollBlur();
     initNav();
     initGrid();
     ProjectModal.init();

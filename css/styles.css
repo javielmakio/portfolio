@@ -180,7 +180,7 @@ html.is-locked { overflow: hidden; }
   margin-top: clamp(8px, 1.2vw, 16px);
   font-size: clamp(10px, .95vw, 13px);
   font-weight: 500;
-  letter-spacing: .22em;
+  letter-spacing: .01em;
   text-transform: uppercase;
 }
 .hero__avatar { width: clamp(96px, 13vw, 200px); aspect-ratio: 1; flex: none; }
@@ -287,7 +287,7 @@ html.has-mesh .work { background: transparent; }
   width: 10px; height: 10px; background: var(--ink);
   transform: translateX(-50%) rotate(45deg); border-radius: 2px;
 }
-.skill-pop__name { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.skill-pop__name { font-size: 10.5px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; }
 .skill-pop__val { font-family: var(--font-pixel); font-size: 22px; line-height: 1; }
 .skill-pop__val b { font-weight: 400; }
 .skill-pop__bar {
@@ -368,7 +368,7 @@ html.has-mesh .work { background: transparent; }
 .bin__hint {
   position: absolute; left: 50%; bottom: calc(100% + 26px);
   transform: translate(-50%, 6px);
-  font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase;
   white-space: nowrap; color: var(--ink);
   opacity: 0;
   transition: opacity .25s, transform .35s var(--ease-spring);
@@ -412,12 +412,12 @@ html.has-mesh .work { background: transparent; }
   border-bottom: 1px solid var(--line);
 }
 .section-head--dark { border-color: var(--line-dark); color: var(--paper); }
-.section-head__index { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+.section-head__index { font-size: 11px; letter-spacing: .01em; text-transform: uppercase; opacity: .6; }
 .section-head__title {
   font-family: var(--font-pixel); font-weight: 400;
   font-size: clamp(28px, 4vw, 52px); line-height: 1;
 }
-.section-head__meta { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; text-align: right; }
+.section-head__meta { font-size: 11px; letter-spacing: .01em; text-transform: uppercase; opacity: .6; text-align: right; }
 
 /* =========================================================================
    WORK — cuadrícula masonry
@@ -471,7 +471,7 @@ html.has-mesh .work { background: transparent; }
   transition: transform .6s var(--ease-out);
 }
 .card__title { font-size: 15px; font-weight: 600; line-height: 1.2; }
-.card__sub { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+.card__sub { font-size: 11px; letter-spacing: .01em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
 .card__go {
   width: 36px; height: 36px; border-radius: 50%; flex: none;
   display: grid; place-items: center;
@@ -509,7 +509,7 @@ html.has-mesh .work { background: transparent; }
   display: block;
   padding: 10px 14px; border-radius: 999px;
   background: var(--yellow); color: var(--ink);
-  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  font-size: 11px; font-weight: 700; letter-spacing: .01em; text-transform: uppercase;
   white-space: nowrap;
   transform: translate(-50%, -50%) scale(0);
   transition: transform .35s var(--ease-spring);
@@ -531,22 +531,22 @@ html.has-mesh .work { background: transparent; }
 .about__head { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: clamp(28px, 4vw, 44px); }
 .about__head .section-head__index { margin-bottom: 18px; }
 .about__title { font-size: clamp(34px, 4.6vw, 64px); line-height: 1; font-weight: 400; }
-.about__role { margin-top: 10px; font-size: 11px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.about__role { margin-top: 10px; font-size: 11px; font-weight: 500; letter-spacing: .01em; text-transform: uppercase; }
 
 .about__intro, .about__blocks { max-width: 50ch; }
 .about__intro p { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; }
 .about__intro p + p { margin-top: 1em; color: var(--ink-2); font-size: 15px; }
 .about__blocks { margin-top: 28px; display: grid; gap: 22px; }
 .about__block h3 {
-  font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase;
   margin-bottom: 6px;
   display: inline-flex; align-items: center; gap: 8px;
 }
-.about__block h3::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--yellow)); }
+.about__block h3::after { content: ''; width: 28px; height: 2px; background: currentColor; }
 .about__block p { color: var(--ink-2); }
 
 .about__disciplines { margin-top: 34px; display: flex; flex-direction: column; align-items: flex-end; }
-.about__label { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 12px; }
+.about__label { font-size: 11px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; margin-bottom: 12px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 50ch; }
 .chips .chip { font-size: 11px; padding: 7px 12px 8px; border: 1px solid rgba(21,21,21,.16); transition: transform .4s var(--ease-spring); }
 .chips .chip:hover { transform: translateY(-3px) rotate(-2deg); }
@@ -644,7 +644,7 @@ html.has-mesh .work { background: transparent; }
 .footer__inner {
   display: flex; justify-content: space-between; gap: 16px;
   padding-block: 22px;
-  font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+  font-size: 11px; letter-spacing: .01em; text-transform: uppercase; color: var(--ink-2);
 }
 .footer__top { text-decoration: none; }
 .footer__top:hover { color: var(--ink); }
@@ -748,7 +748,7 @@ html.has-mesh .work { background: transparent; }
   margin: 18px 0 24px;
 }
 .project-modal__meta { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 13px; margin-bottom: 24px; }
-.project-modal__meta dt { color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding-top: 2px; }
+.project-modal__meta dt { color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .01em; text-transform: uppercase; padding-top: 2px; }
 .project-modal__meta dd { margin: 0; }
 .project-modal__desc { color: rgba(255,255,255,.75); }
 .project-modal__media {
@@ -779,7 +779,7 @@ html.has-mesh .work { background: transparent; }
   .hero__stage { flex-direction: column-reverse; gap: 20px; --base: translateY(-8vh); }
   .hero__id { align-items: center; }
   .hero__title { font-size: clamp(36px, 11.5vw, 72px); }
-  .hero__role { letter-spacing: .16em; text-align: center; line-height: 1.8; }
+  .hero__role { letter-spacing: .01em; text-align: center; line-height: 1.8; }
   .hero__role .role { display: block; }
   .hero__role .role-sep { display: none; }
   .collage { max-width: 290px; }
@@ -886,3 +886,10 @@ html.has-mesh .work { background: transparent; }
 .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-modal__email { flex-wrap: wrap; }
 .contact-modal__phone { flex-basis: 100%; font-size: 13px !important; opacity: .75; }
+
+/* Etiquetas pequeñas: sin espaciado ancho, en negrita */
+.hero__role, .about__role, .skill-pop__name, .bin__hint, .section-head__index, .section-head__meta,
+.card__sub, .cursor-label span, .about__block h3, .about__label, .footer__inner, .project-modal__meta dt {
+  font-weight: 700;
+}
+.hero__role { font-size: clamp(11px, 1.05vw, 14px); }
