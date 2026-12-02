@@ -177,3 +177,7 @@ En `js/config.js` → `contact`:
 - Con "reducir movimiento" activado: sin glitch, avatar estático, etiquetas ya apoyadas en el suelo (se pueden seguir arrastrando) y sin parallax.
 - La física se detiene cuando el hero sale de pantalla, cuando la pestaña está oculta y cuando todas las etiquetas están en reposo.
 - Las imágenes de proyectos usan carga diferida (`loading="lazy"`).
+
+## Versión de los archivos (caché del navegador)
+
+En `index.html`, los archivos CSS y JS llevan `?v=AAAAMMDDx` al final. GitHub Pages permite que el navegador guarde una copia por 10 minutos. Cuando cambies estilos o código, sube ese número en todas las líneas (por ejemplo, de `20261202b` a `20261203a`) para que los visitantes vean la versión nueva de inmediato.
