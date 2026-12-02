@@ -1,6 +1,6 @@
 /* =========================================================================
    PROYECTOS IMPORTADOS DE BEHANCE
-   Archivo generado por tools/behance-sync.mjs el 2026-12-01 21:28.
+   Archivo generado por tools/behance-sync.mjs el 2026-12-02 01:24.
    No lo edites a mano: se sobrescribe en cada sincronización.
    Para cambiar categoría, color, título u ocultar un proyecto usa
    js/config.js → behance.overrides (clave = behanceId).
