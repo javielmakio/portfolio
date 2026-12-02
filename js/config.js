@@ -5,7 +5,7 @@
    ========================================================================= */
 window.SITE = {
   name: 'Javier Velásquez',
-  role: 'Art Director / Graphic Designer',
+  role: 'Director de arte / Estratega creativo / Diseñador gráfico',
 
   /* Avatar: el GIF se reproduce en loop. La versión estática se usa cuando
      el sistema pide "movimiento reducido". */
@@ -43,10 +43,37 @@ window.SITE = {
     /* Ajustes por proyecto (clave = behanceId, aparece en js/projects.behance.js):
        '123456': { category: 'Branding', color: 'pink', title: 'Otro título', client: 'Marca', year: '2024', hidden: true } */
     overrides: {
-      '188716521': { category: 'Estrategia', client: 'El País' },          // Un País con Contexto
-      '235368017': { category: 'Imagen', client: 'Radioacktiva', color: 'purple' },       // Maratón del Gallo
-      '197957295': { category: 'Estrategia', client: 'Refisal' }           // On fire Refisal
+      '255442067': { tags: ['Branding', 'Identidad de marca', 'Rebranding'], client: 'Radioacktiva' },           // 01 Rebranding Radioacktiva
+      '188716521': { tags: ['Estrategia', 'Producción audiovisual', 'Motion graphics'], client: 'El País' },       // 02 Un País con Contexto
+      '235368017': { tags: ['Imagen', 'Social media'], client: 'Radioacktiva' },                                   // 03 Maratón del Gallo
+      '101875067': { tags: ['Estrategia creativa'] },                                                            // 04 Short list Young Lions PR 2020
+      '197957295': { tags: ['Estrategia', 'Imagen'], client: 'Refisal' },                                        // 05 On fire Refisal
+      '169413861': { tags: ['Estrategia', 'Identidad visual'] },                                                 // 06 TaDa
+      '235234011': { tags: ['Estrategia creativa y conceptual', 'Identidad de marca'], client: 'W Radio' },       // 07 W Radio
+      '101879543': { tags: ['Estrategia creativa', 'Ilustración'], client: 'VISA' },                             // 08 VISA
+      '235244701': { tags: ['Key visual', 'Identidad de marca'], client: 'LOS40' },                              // 09 LOS40
+      '137560705': { tags: ['Ilustración', 'Social media'] },                                                    // 10 Jingle Bell Rock
+      '156363365': { tags: ['Identidad visual'] },                                                               // 11 ¡Qué visaje la vida!
+      '157142849': { tags: ['Estrategia creativa'] },                                                            // 12 Superstar Time Capsule
+      '153803153': { tags: ['Branding', 'Identidad visual'] }                                                    // 13 IA Colombia
     }
+  },
+
+  /* CLIENTES (última sección, carrusel que rota despacio en un solo tono).
+     name: nombre de la marca. logo: ruta a su logo (SVG o PNG con fondo transparente,
+     por ejemplo 'assets/clients/visa.svg'). Sin logo se muestra el nombre como texto. */
+  clients: {
+    title: 'Marcas con las que he trabajado',
+    speed: 45,                       // segundos por vuelta (más alto = más lento)
+    list: [
+      { name: 'Radioacktiva', logo: '' },
+      { name: 'El País',      logo: '' },
+      { name: 'W Radio',      logo: '' },
+      { name: 'LOS40',        logo: '' },
+      { name: 'VISA',         logo: '' },
+      { name: 'Refisal',      logo: '' },
+      { name: 'Éxito',        logo: '' }
+    ]
   },
 
   /* BASURERO del hero: cuántos elementos aguanta antes de explotar.

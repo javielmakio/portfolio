@@ -38,7 +38,12 @@
     const glitch = $('[data-glitch]');
     if (glitch) { glitch.textContent = name; glitch.dataset.text = name; }
     $$('[data-name]').forEach((el) => (el.textContent = name));
-    $$('[data-role]').forEach((el) => (el.textContent = SITE.role || ''));
+    // cargo: cada título en su propio span (en móvil van uno por línea, sin barras)
+    const roles = String(SITE.role || '').split('/').map((r) => r.trim()).filter(Boolean);
+    $$('[data-role]').forEach((el) => {
+      el.setAttribute('aria-label', roles.join(', '));
+      el.innerHTML = roles.map((r) => `<span class="role" aria-hidden="true">${esc(r)}</span>`).join('<span class="role-sep" aria-hidden="true"> / </span>');
+    });
     $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
     const av = SITE.avatar || {};
@@ -138,16 +143,28 @@
     return b ? a / b : (a || 0.8);
   };
 
+  /* Etiquetas de un proyecto: tags (varias) o category (una). Cada etiqueta tiene
+     siempre el mismo color en todo el sitio, según su nombre. */
+  const TAG_COLORS = ['purple', 'lime', 'green', 'orange', 'pink', 'teal', 'yellow', 'red'];
+  const tagsOf = (p) => (Array.isArray(p.tags) && p.tags.length ? p.tags : (p.category ? [p.category] : []));
+  const tagColor = (t) => {
+    let h = 0;
+    for (const c of String(t).toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return TAG_COLORS[h % TAG_COLORS.length];
+  };
+  const chipsHTML = (p) => tagsOf(p).map((t) => `<span class="chip" data-color="${tagColor(t)}">${esc(t)}</span>`).join('');
+
   function cardHTML(p, i) {
-    const sub = [p.category, p.year].filter(Boolean).map(esc).join(' · ');
+    const sub = [p.client, p.year].filter(Boolean).map(esc).join(' · ');
+    const tags = tagsOf(p);
     return `
       <article class="card reveal" role="listitem" style="--delay:${(i % 4) * 0.06}s">
-        <button class="card__btn" type="button" data-project="${i}" aria-label="Ver proyecto: ${esc(p.title)}${sub ? ' — ' + sub : ''}">
+        <button class="card__btn" type="button" data-project="${i}" aria-label="Ver proyecto: ${esc(p.title)}${tags.length ? ' — ' + esc(tags.join(', ')) : ''}">
           <div class="card__media" style="--ratio:${esc(p.ratio || '4/5')}">
             <img src="${esc(projectPath(p, p.cover))}" alt="${esc(p.alt || p.title)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"${p.ratio ? '' : ' data-autoratio'}>
           </div>
           <span class="card__index" aria-hidden="true">${pad(i + 1)}</span>
-          ${p.category ? `<span class="card__chip chip" data-color="${esc(p.color || 'yellow')}">${esc(p.category)}</span>` : ''}
+          ${tags.length ? `<span class="card__chips">${chipsHTML(p)}</span>` : ''}
           <div class="card__info" aria-hidden="true">
             <div>
               <p class="card__title">${esc(p.title)}</p>
@@ -306,12 +323,11 @@
       this.index = i;
       const d = this.dialog;
       $('[data-pm-count]', d).textContent = `${pad(i + 1)} / ${pad(PROJECTS.length)}`;
-      const chip = $('[data-pm-category]', d);
-      chip.textContent = p.category || '';
-      chip.hidden = !p.category;
-      chip.dataset.color = p.color || 'yellow';
+      const chips = $('[data-pm-tags]', d);
+      chips.innerHTML = chipsHTML(p);
+      chips.hidden = !tagsOf(p).length;
       $('[data-pm-title]', d).textContent = p.title;
-      const meta = [['Cliente', p.client], ['Año', p.year], ['Categoría', p.category], ...(p.credits || []).map((c) => [c.label, c.value])]
+      const meta = [['Cliente', p.client], ['Año', p.year], ...(p.credits || []).map((c) => [c.label, c.value])]
         .filter(([, v]) => v);
       $('[data-pm-meta]', d).innerHTML = meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
       const desc = $('[data-pm-desc]', d);
@@ -543,6 +559,29 @@
     if (window.MeshField) mesh = window.MeshField.init($('.hero__mesh'), $('#home'), { reducedMotion: reduced() });
   }
 
+  /* ---------------------------------------------------------------------
+     8. CLIENTES — carrusel infinito en un solo tono
+     --------------------------------------------------------------------- */
+  function initClients() {
+    const cfg = SITE.clients || {};
+    const box = $('[data-clients]');
+    const section = $('#clientes');
+    const list = (cfg.list || []).filter((c) => c && c.name);
+    if (!box || !list.length) { if (section) section.remove(); return; }
+    $('[data-clients-title]').textContent = cfg.title || 'Clientes';
+    const item = (c, hidden) => `<li class="marquee__item"${hidden ? ' aria-hidden="true"' : ''}>${
+      c.logo
+        ? `<img class="marquee__logo" src="${esc(c.logo)}" alt="${hidden ? '' : esc(c.name)}" loading="lazy" decoding="async">`
+        : `<span class="marquee__name">${esc(c.name)}</span>`
+    }</li>`;
+    // la lista se repite para que el giro no tenga cortes; la copia se oculta a lectores de pantalla
+    let set = list.map((c) => item(c, false)).join('');
+    let copy = list.map((c) => item(c, true)).join('');
+    if (list.length < 6) { set += copy; copy += copy; }
+    $('.marquee__track', box).innerHTML = set + copy;
+    box.style.setProperty('--speed', `${Number(cfg.speed) || 45}s`);
+  }
+
   function boot() {
     fillContent();
     initMesh();
@@ -551,6 +590,7 @@
     ProjectModal.init();
     initContact();
     initCollage();
+    initClients();
     initReveal();
     initTags();
   }

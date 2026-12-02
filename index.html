@@ -69,11 +69,11 @@
       <nav class="nav__pill" aria-label="Navegación principal">
         <span class="nav__dot" aria-hidden="true"></span>
         <ul class="nav__list">
-          <li><a class="nav__link" href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a></li>
-          <li><a class="nav__link" href="#work" data-nav="work"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Work</span></a></li>
-          <li><a class="nav__link" href="#about" data-nav="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></a></li>
+          <li><a class="nav__link" href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span></a></li>
+          <li><a class="nav__link" href="#work" data-nav="work"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>Trabajos</span></a></li>
+          <li><a class="nav__link" href="#about" data-nav="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Sobre mí</span></a></li>
           <li class="nav__cv"><a class="nav__link" data-cv target="_blank" rel="noopener" aria-label="CV en PDF (se abre en una pestaña nueva)"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>CV</span></a></li>
-          <li><button class="nav__link nav__link--contact" type="button" data-open-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></button></li>
+          <li><button class="nav__link nav__link--contact" type="button" data-open-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Contacto</span></button></li>
         </ul>
       </nav>
     </div>
@@ -89,7 +89,6 @@
             <span class="glitch" data-glitch></span>
           </h1>
           <p class="hero__role" data-role></p>
-          <p class="hero__hint" aria-hidden="true"><span>Agarra, lanza y tira al basurero</span></p>
         </div>
         <div class="hero__avatar">
           <picture>
@@ -123,9 +122,7 @@
     <section class="work" id="work" data-section="work" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head section-head--dark">
-          <p class="section-head__index">(02)</p>
-          <h2 class="section-head__title" id="work-title">Selected Works</h2>
-          <p class="section-head__meta" data-work-count></p>
+          <h2 class="section-head__title" id="work-title">Un poco de mi trabajo</h2>
         </header>
         <div class="grid" id="grid" role="list"></div>
         <noscript><p class="noscript">Activa JavaScript para ver los proyectos.</p></noscript>
@@ -137,16 +134,11 @@
       <div class="container about__layout">
         <div class="about__text">
           <header class="about__head">
-            <p class="section-head__index">(03) About</p>
             <h2 class="about__title" id="about-title"><span class="pixel" data-name></span></h2>
             <p class="about__role" data-role></p>
           </header>
           <div class="about__intro" data-about-intro></div>
           <div class="about__blocks" data-about-blocks></div>
-          <div class="about__disciplines">
-            <h3 class="about__label">Disciplinas</h3>
-            <ul class="chips" data-about-disciplines></ul>
-          </div>
           <button class="btn btn--dark" type="button" data-open-contact aria-haspopup="dialog">
             Hablemos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </button>
@@ -155,6 +147,16 @@
           <div class="collage" id="collage" role="list" aria-label="Collage de fotografías personales"></div>
           <p class="collage__hint" aria-hidden="true"></p>
         </div>
+      </div>
+    </section>
+
+    <!-- 04 · CLIENTES -->
+    <section class="clients" id="clientes" aria-labelledby="clients-title">
+      <div class="container">
+        <h2 class="clients__title" id="clients-title" data-clients-title></h2>
+      </div>
+      <div class="marquee" data-clients>
+        <ul class="marquee__track" role="list"></ul>
       </div>
     </section>
   </main>
@@ -179,7 +181,7 @@
       </div>
       <div class="project-modal__body">
         <aside class="project-modal__info">
-          <span class="chip" data-pm-category></span>
+          <div class="pm-tags" data-pm-tags></div>
           <h2 class="project-modal__title" id="pm-title" data-pm-title></h2>
           <dl class="project-modal__meta" data-pm-meta></dl>
           <p class="project-modal__desc" data-pm-desc></p>
