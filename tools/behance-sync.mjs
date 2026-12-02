@@ -279,8 +279,11 @@ async function main() {
     const folder = `behance-${p.id}`;
     const dir = join(BASE, 'assets/projects', folder);
     await mkdir(dir, { recursive: true });
-    // --force solo borra lo que descarga el script (cover.* y be-*); tus imágenes se respetan
-    if (FORCE) for (const f of await readdir(dir)) if (/^(cover|be-\d+)\./.test(f)) await rm(join(dir, f), { force: true });
+    // --force solo borra lo que descarga el script (cover.* y be-*); tus imágenes se respetan.
+    // Las imágenes be-* solo se borran si esta vez sí se pudo leer la galería de Behance.
+    if (FORCE) for (const f of await readdir(dir)) {
+      if (/^cover\./.test(f) || (/^be-\d+\./.test(f) && page.gallery.length)) await rm(join(dir, f), { force: true });
+    }
     let coverInfo;
     try { coverInfo = await download(cover, dir, 'cover'); }
     catch (e) { log(`  ✗ no se pudo descargar la portada (${e.message})`); continue; }
@@ -305,7 +308,12 @@ async function main() {
     const own = (await readdir(dir))
       .filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f) && !/^(cover|be-\d+)\./i.test(f))
       .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    // galería descargada antes (be-*) que se conserva si Behance bloquea esta vez
+    const saved = (await readdir(dir))
+      .filter((f) => /^be-\d+\.(jpe?g|png|webp|gif|avif)$/i.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     const gallery = [...own];
+    if (!own.length && !page.gallery.length) gallery.push(...saved);
     if (!own.length) for (const [k, url] of page.gallery.slice(0, MAX_IMAGES).entries()) {
       try { gallery.push((await download(url, dir, `be-${String(k + 1).padStart(2, '0')}`)).file); await sleep(120); }
       catch (e) { dbg(`imagen ${k + 1}: ${e.message}`); }
