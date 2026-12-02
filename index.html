@@ -13,10 +13,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/gif/avatar.gif">
-  <link rel="stylesheet" href="css/styles.css?v=20261202c">
-  <link rel="stylesheet" href="css/animations.css?v=20261202c">
+  <link rel="stylesheet" href="css/styles.css?v=20261202d">
+  <link rel="stylesheet" href="css/animations.css?v=20261202d">
 </head>
 <body>
+  <canvas class="site-mesh" aria-hidden="true"></canvas>
   <a class="skip-link" href="#work">Saltar al portafolio</a>
 
   <!-- Sprite de iconos -->
@@ -93,7 +94,6 @@
   <main>
     <!-- 01 · HOME -->
     <section class="hero" id="home" data-section="home" aria-labelledby="hero-title">
-      <canvas class="hero__mesh" aria-hidden="true"></canvas>
       <div class="hero__stage">
         <div class="hero__id">
           <h1 class="hero__title" id="hero-title">
@@ -130,7 +130,7 @@
     </section>
 
     <!-- 02 · WORK -->
-    <section class="work" id="work" data-section="work" aria-labelledby="work-title">
+    <section class="work" id="work" data-section="work" data-mesh="dark" aria-labelledby="work-title">
       <div class="container">
         <header class="section-head section-head--dark">
           <h2 class="section-head__title" id="work-title">Un poco de mi trabajo</h2>
@@ -156,7 +156,6 @@
         </div>
         <div class="about__visual">
           <div class="collage" id="collage" role="list" aria-label="Collage de fotografías personales"></div>
-          <p class="collage__hint" aria-hidden="true"></p>
         </div>
       </div>
     </section>
@@ -229,6 +228,8 @@
           <legend class="form__legend">Detalles de proyecto o información adicional</legend>
           <label class="field"><span class="sr-only">Mensaje</span><textarea name="message" rows="4" placeholder="Objetivos, expectativas, etc…" required></textarea></label>
         </fieldset>
+        <!-- campo trampa contra spam: las personas no lo ven ni lo llenan -->
+        <label class="form__trap" aria-hidden="true">No llenar<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
         <button class="btn btn--light btn--block" type="submit">Enviar</button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
@@ -237,6 +238,7 @@
         <div class="contact-modal__email">
           <a data-contact-email></a>
           <button class="icon-btn icon-btn--light" type="button" data-copy-email aria-label="Copiar correo"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <a class="contact-modal__phone" data-contact-phone target="_blank" rel="noopener noreferrer" hidden></a>
         </div>
         <ul class="socials" data-socials></ul>
       </div>
@@ -245,12 +247,12 @@
 
   <div class="cursor-label" aria-hidden="true"><span>Ver proyecto</span></div>
 
-  <script src="js/vendor/matter.min.js?v=20261202c" defer></script>
-  <script src="js/config.js?v=20261202c" defer></script>
-  <script src="js/projects.js?v=20261202c" defer></script>
-  <script src="js/projects.behance.js?v=20261202c" defer></script>
-  <script src="js/mesh.js?v=20261202c" defer></script>
-  <script src="js/physics.js?v=20261202c" defer></script>
-  <script src="js/main.js?v=20261202c" defer></script>
+  <script src="js/vendor/matter.min.js?v=20261202d" defer></script>
+  <script src="js/config.js?v=20261202d" defer></script>
+  <script src="js/projects.js?v=20261202d" defer></script>
+  <script src="js/projects.behance.js?v=20261202d" defer></script>
+  <script src="js/mesh.js?v=20261202d" defer></script>
+  <script src="js/physics.js?v=20261202d" defer></script>
+  <script src="js/main.js?v=20261202d" defer></script>
 </body>
 </html>

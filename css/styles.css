@@ -150,12 +150,23 @@ html.is-locked { overflow: hidden; }
   display: grid;
   place-items: center;
   padding: calc(var(--nav-h) + 24px) var(--gutter) 120px;
+  perspective: 1100px;
 }
 .hero__stage {
+  --base: translate(-2vw, -6vh);      /* composición asimétrica, como la referencia */
   position: relative; z-index: 1;
   display: flex; align-items: center; gap: clamp(16px, 3vw, 40px);
-  transform: translate(-2vw, -6vh);   /* composición asimétrica, como la referencia */
+  /* profundidad con el cursor (js: initHeroDepth → --hx / --hy de -1 a 1) */
+  transform: var(--base) rotateX(calc(var(--hy, 0) * -7deg)) rotateY(calc(var(--hx, 0) * 9deg));
+  transform-style: preserve-3d;
+  will-change: transform;
 }
+.hero__id { translate: calc(var(--hx, 0) * -18px) calc(var(--hy, 0) * -12px) 40px; }
+.hero__role { translate: calc(var(--hx, 0) * -10px) calc(var(--hy, 0) * -6px); }
+.hero__avatar {
+  translate: calc(var(--hx, 0) * 34px) calc(var(--hy, 0) * 22px) 110px;
+}
+.role { white-space: nowrap; }
 .hero__id { display: flex; flex-direction: column; align-items: flex-end; }
 .hero__title {
   font-family: var(--font-pixel);
@@ -204,11 +215,14 @@ html.is-locked { overflow: hidden; }
 .tags.is-static .tag { visibility: visible; }
 
 /* ---------- Malla interactiva ---------- */
-.hero__mesh {
-  position: absolute; inset: 0; z-index: 0;
+.site-mesh {
+  position: fixed; inset: 0; z-index: 0;
   width: 100%; height: 100%;
   pointer-events: none;
 }
+main, .footer { position: relative; z-index: 1; }
+/* con la malla activa, el fondo oscuro de Trabajos lo pinta el canvas (líneas blancas) */
+html.has-mesh .work { background: transparent; }
 
 /* ---------- Círculos de habilidades ---------- */
 .skill {
@@ -591,7 +605,6 @@ html.is-locked { overflow: hidden; }
 .photo:focus-visible { outline: none; }
 .photo:focus-visible .photo__frame { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-.collage__hint { margin-top: 26px; text-align: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
 
 /* =========================================================================
    BOTONES
@@ -763,7 +776,7 @@ html.is-locked { overflow: hidden; }
 }
 
 @media (max-width: 720px) {
-  .hero__stage { flex-direction: column-reverse; gap: 20px; transform: translateY(-8vh); }
+  .hero__stage { flex-direction: column-reverse; gap: 20px; --base: translateY(-8vh); }
   .hero__id { align-items: center; }
   .hero__title { font-size: clamp(36px, 11.5vw, 72px); }
   .hero__role { letter-spacing: .16em; text-align: center; line-height: 1.8; }
@@ -868,3 +881,8 @@ html.is-locked { overflow: hidden; }
 @media (max-width: 360px) {
   .nav__link { padding: 8px 5px; font-size: 10.5px; }
 }
+
+/* campo trampa del formulario (anti-spam): fuera de la vista */
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-modal__email { flex-wrap: wrap; }
+.contact-modal__phone { flex-basis: 100%; font-size: 13px !important; opacity: .75; }

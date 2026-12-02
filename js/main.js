@@ -356,6 +356,13 @@
     $('[data-contact-heading]', dialog).textContent = c.heading || 'Contacto';
     const mail = $('[data-contact-email]', dialog);
     if (c.email) { mail.href = `mailto:${c.email}`; mail.textContent = c.email; }
+    const phone = $('[data-contact-phone]', dialog);
+    if (c.phone) {
+      phone.textContent = c.phone;
+      phone.href = `https://wa.me/${c.phone.replace(/\D/g, '')}`;
+      phone.setAttribute('aria-label', `WhatsApp ${c.phone} (se abre en una pestaña nueva)`);
+      phone.hidden = false;
+    }
     else $('.contact-modal__email', dialog).hidden = true;
 
     const copyBtn = $('[data-copy-email]', dialog);
@@ -389,26 +396,46 @@
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form));
       let firstBad = null;
-      $$('input, textarea', form).forEach((f) => {
+      $$('[required]', form).forEach((f) => {
         const bad = !f.checkValidity() || !String(f.value).trim();
         f.setAttribute('aria-invalid', String(bad));
         if (bad && !firstBad) firstBad = f;
       });
       if (firstBad) { setStatus('Revisa los campos marcados.', 'error'); firstBad.focus(); return; }
 
-      if (c.formEndpoint) {
+      // campo trampa lleno = bot: se finge éxito y no se envía nada
+      if (data._honey) { form.reset(); setStatus('¡Gracias! Tu mensaje fue enviado.', 'ok'); return; }
+
+      // Servicio de formularios: FormSubmit (formsubmit.co) con el correo de config.js,
+      // o cualquier otro endpoint que se ponga en formEndpoint.
+      const endpoint = c.formEndpoint || (c.formService === 'formsubmit' && c.email
+        ? `https://formsubmit.co/ajax/${encodeURIComponent(c.email)}` : '');
+      if (endpoint) {
+        const btn = form.querySelector('[type="submit"]');
+        btn.disabled = true;
         setStatus('Enviando…', '');
         try {
-          const res = await fetch(c.formEndpoint, {
+          const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(data)
+            body: JSON.stringify({
+              nombre: data.name,
+              email: data.email,
+              mensaje: data.message,
+              _replyto: data.email,
+              _subject: `Nuevo mensaje desde tu portafolio — ${data.name}`,
+              _template: 'table',
+              _captcha: 'false'
+            })
           });
-          if (!res.ok) throw new Error(res.status);
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || res.status);
           form.reset();
-          setStatus('¡Gracias! Tu mensaje fue enviado.', 'ok');
+          setStatus('¡Gracias! Tu mensaje fue enviado. Te responderé pronto.', 'ok');
         } catch (_) {
-          setStatus('No se pudo enviar. Escríbeme directamente al correo.', 'error');
+          setStatus(`No se pudo enviar. Escríbeme directamente a ${c.email}.`, 'error');
+        } finally {
+          btn.disabled = false;
         }
         return;
       }
@@ -436,8 +463,6 @@
       </figure>`).join('');
 
     const els = $$('.photo', box);
-    const hint = $('.collage__hint');
-    if (hint) hint.textContent = mqHover.matches ? 'Pasa el cursor por las fotos' : 'Toca una foto';
 
     function activate(el) {
       els.forEach((p) => {
@@ -553,7 +578,12 @@
         bin: binCfg.enabled === false ? null : binEl,
         capacity: binCfg.capacity || 10,
         statusEl: $('[data-bin-status]'),
-        onExplode: (x, y) => mesh && mesh.pulse && mesh.pulse(x, y)
+        // coordenadas del hero → coordenadas de pantalla (la malla es fija)
+        onExplode: (x, y) => {
+          if (!mesh || !mesh.pulse) return;
+          const r = container.getBoundingClientRect();
+          mesh.pulse(x + r.left, y + r.top);
+        }
       }
     );
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -564,7 +594,31 @@
   /* --------------------------------------------------------------------- */
   let mesh = null;
   function initMesh() {
-    if (window.MeshField) mesh = window.MeshField.init($('.hero__mesh'), $('#home'), { reducedMotion: reduced() });
+    if (window.MeshField) mesh = window.MeshField.init($('.site-mesh'), { reducedMotion: reduced() });
+  }
+
+  /* Profundidad del hero: el bloque del nombre y el avatar se inclina en 3D
+     y cada capa se desplaza distinto según el cursor (parallax). */
+  function initHeroDepth() {
+    const hero = $('#home');
+    const stage = $('.hero__stage');
+    if (!hero || !stage || reduced() || !mqHover.matches) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;      // suavizado: se siente con peso
+      stage.style.setProperty('--hx', x.toFixed(4));
+      stage.style.setProperty('--hy', y.toFixed(4));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;   // -1 … 1
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      go();
+    });
+    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
   }
 
   /* ---------------------------------------------------------------------
@@ -602,6 +656,7 @@
   function boot() {
     fillContent();
     initMesh();
+    initHeroDepth();
     initNav();
     initGrid();
     ProjectModal.init();

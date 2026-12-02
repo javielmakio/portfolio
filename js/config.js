@@ -172,18 +172,23 @@ window.SITE = {
   /* CONTACTO */
   contact: {
     heading: 'Construyamos juntos',
-    email: 'tu-correo@ejemplo.com',   // ⚠ REEMPLAZAR — también es el destino del formulario
-    /* Si usas un servicio de formularios (Formspree, Getform…), pega aquí su URL.
-       Vacío = el formulario abre el cliente de correo con el mensaje redactado. */
+    email: 'javier16201@gmail.com',   // se muestra en el modal y recibe los mensajes del formulario
+    /* Envío del formulario:
+       formService 'formsubmit' → los mensajes llegan al correo de arriba a través de formsubmit.co
+       (la primera vez llega un correo de activación: hay que abrirlo y pulsar "Activate Form").
+       formEndpoint: URL de otro servicio (Formspree, Getform…); si se llena, tiene prioridad.
+       Ambos vacíos = el formulario abre el cliente de correo del visitante. */
+    phone: '+57 312 514 5151',        // WhatsApp (se muestra en el modal y abre el chat)
+    formService: 'formsubmit',
     formEndpoint: '',
     /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
     cv: 'assets/cv/cv-javier-velasquez.pdf',   // ⚠ el PDF actual es temporal
     /* Redes: icon = linkedin | whatsapp | instagram | behance | dribbble | x. url vacía = no se muestra */
     socials: [
-      { label: 'LinkedIn',  icon: 'linkedin',  url: 'https://www.linkedin.com/in/tu-usuario' }, // ⚠ REEMPLAZAR
-      { label: 'WhatsApp',  icon: 'whatsapp',  url: 'https://wa.me/000000000000' },             // ⚠ REEMPLAZAR
-      { label: 'Instagram', icon: 'instagram', url: '' },
-      { label: 'Behance',   icon: 'behance',   url: '' }
+      { label: 'WhatsApp +57 312 514 5151', icon: 'whatsapp', url: 'https://wa.me/573125145151' },
+      { label: 'LinkedIn',  icon: 'linkedin',  url: 'https://www.linkedin.com/in/javier-vel%C3%A1squez-a95609179/' },
+      { label: 'Behance',   icon: 'behance',   url: 'https://www.behance.net/javierV' },
+      { label: 'Instagram', icon: 'instagram', url: '' }
     ]
   }
 };

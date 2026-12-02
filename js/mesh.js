@@ -1,8 +1,11 @@
 /* =========================================================================
-   mesh.js — malla gris del HERO que se deforma con el cursor
-   Cada intersección de la malla es un punto con resorte: el cursor (o el
-   dedo, o una etiqueta arrastrada) los empuja y vuelven a su sitio con un
-   pequeño rebote. Canvas 2D, se detiene cuando la malla está en reposo.
+   mesh.js — malla de fondo de TODO el sitio que se deforma con el cursor
+   - Un solo <canvas> fijo detrás del contenido.
+   - Las secciones marcadas con data-mesh="dark" se pintan oscuras dentro del
+     canvas y ahí las líneas se dibujan en blanco; en el resto, en gris.
+   - Cada intersección es un punto con resorte: el cursor (o el dedo, o una
+     etiqueta arrastrada) los empuja y vuelven a su sitio con un rebote.
+   - Solo anima mientras hay movimiento; al hacer scroll solo se redibuja.
    Ajustes rápidos en DEFAULTS.
    ========================================================================= */
 (function () {
@@ -15,48 +18,43 @@
     strength: 34,         // desplazamiento máximo en px
     stiffness: 0.11,      // fuerza del resorte
     damping: 0.8,         // amortiguación (más alto = más "gelatina")
-    line: 'rgba(21, 21, 21, 0.075)',
-    dot: '21, 21, 21'     // color de los puntos que aparecen al deformar
+    light: { bg: null,      line: 'rgba(21, 21, 21, 0.075)',  dot: '21, 21, 21' },
+    dark:  { bg: '#1d1d1d', line: 'rgba(255, 255, 255, 0.075)', dot: '255, 255, 255' }
   };
 
   const MeshField = {
-    init(canvas, section, opts = {}) {
+    init(canvas, opts = {}) {
       if (!canvas || !canvas.getContext) return null;
       const cfg = { ...DEFAULTS, ...opts };
       const reduced = !!opts.reducedMotion;
       const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, S = cfg.spacing;
-      let pts = [];                     // Float32Array por propiedad para rendimiento
+      const darkEls = () => Array.from(document.querySelectorAll('[data-mesh="dark"]'));
+      let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, S = cfg.spacing, pts = 0;
       let ox, oy, px, py, vx, vy;
       const pointer = { x: -9999, y: -9999, active: false };
-      let running = false, raf = 0, visible = true;
+      let running = false, raf = 0, drawQueued = false;
+
+      document.documentElement.classList.add('has-mesh');
 
       function build() {
-        const r = section.getBoundingClientRect();
-        W = Math.round(r.width); H = Math.round(r.height);
+        W = window.innerWidth; H = window.innerHeight;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
         S = W < 640 ? cfg.spacingMobile : cfg.spacing;
-        // centra la malla horizontalmente
         cols = Math.ceil(W / S) + 3;
         rows = Math.ceil(H / S) + 3;
         const offX = (W - (cols - 1) * S) / 2;
         const offY = -S;
-        const n = cols * rows;
-        ox = new Float32Array(n); oy = new Float32Array(n);
-        px = new Float32Array(n); py = new Float32Array(n);
-        vx = new Float32Array(n); vy = new Float32Array(n);
-        for (let j = 0; j < rows; j++) {
-          for (let i = 0; i < cols; i++) {
-            const k = j * cols + i;
-            ox[k] = px[k] = offX + i * S;
-            oy[k] = py[k] = offY + j * S;
-          }
+        pts = cols * rows;
+        ox = new Float32Array(pts); oy = new Float32Array(pts);
+        px = new Float32Array(pts); py = new Float32Array(pts);
+        vx = new Float32Array(pts); vy = new Float32Array(pts);
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+          const k = j * cols + i;
+          ox[k] = px[k] = offX + i * S;
+          oy[k] = py[k] = offY + j * S;
         }
-        pts = n;
         draw();
       }
 
@@ -85,33 +83,66 @@
         return energy;
       }
 
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = cfg.line;
+      function gridPath() {
         ctx.beginPath();
-        // horizontales
         for (let j = 0; j < rows; j++) {
           const b = j * cols;
           ctx.moveTo(px[b], py[b]);
           for (let i = 1; i < cols; i++) ctx.lineTo(px[b + i], py[b + i]);
         }
-        // verticales
         for (let i = 0; i < cols; i++) {
           ctx.moveTo(px[i], py[i]);
           for (let j = 1; j < rows; j++) ctx.lineTo(px[j * cols + i], py[j * cols + i]);
         }
-        ctx.stroke();
+      }
 
-        // puntos en las intersecciones desplazadas (detalle sutil)
+      function draw() {
+        drawQueued = false;
+        ctx.clearRect(0, 0, W, H);
+        // zonas oscuras visibles (en coordenadas de la pantalla)
+        const rects = [];
+        for (const el of darkEls()) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < H) rects.push([r.left, Math.max(0, r.top), r.width, Math.min(H, r.bottom) - Math.max(0, r.top)]);
+        }
+        ctx.fillStyle = cfg.dark.bg;
+        for (const r of rects) ctx.fillRect(r[0], r[1], r[2], r[3]);
+
+        ctx.lineWidth = 1;
+        // líneas grises fuera de las zonas oscuras
+        ctx.save();
+        if (rects.length) {
+          ctx.beginPath(); ctx.rect(0, 0, W, H);
+          for (const r of rects) ctx.rect(r[0], r[1], r[2], r[3]);
+          ctx.clip('evenodd');
+        }
+        gridPath(); ctx.strokeStyle = cfg.light.line; ctx.stroke();
+        ctx.restore();
+        // líneas blancas dentro de las zonas oscuras
+        if (rects.length) {
+          ctx.save();
+          ctx.beginPath();
+          for (const r of rects) ctx.rect(r[0], r[1], r[2], r[3]);
+          ctx.clip();
+          gridPath(); ctx.strokeStyle = cfg.dark.line; ctx.stroke();
+          ctx.restore();
+        }
+
+        // puntos en las intersecciones desplazadas
         for (let i = 0; i < pts; i++) {
           const dx = px[i] - ox[i], dy = py[i] - oy[i];
           const m = Math.abs(dx) + Math.abs(dy);
           if (m < 1.5) continue;
-          const a = Math.min(0.35, m / 90);
-          ctx.fillStyle = `rgba(${cfg.dot}, ${a.toFixed(3)})`;
+          const inDark = rects.some((r) => px[i] >= r[0] && px[i] <= r[0] + r[2] && py[i] >= r[1] && py[i] <= r[1] + r[3]);
+          ctx.fillStyle = `rgba(${inDark ? cfg.dark.dot : cfg.light.dot}, ${Math.min(0.35, m / 90).toFixed(3)})`;
           ctx.fillRect(px[i] - 1.25, py[i] - 1.25, 2.5, 2.5);
         }
+      }
+
+      function queueDraw() {
+        if (running || drawQueued) return;
+        drawQueued = true;
+        requestAnimationFrame(draw);
       }
 
       function loop() {
@@ -122,12 +153,12 @@
         raf = requestAnimationFrame(loop);
       }
       function start() {
-        if (reduced || running || !visible || document.hidden) return;
+        if (reduced || running || document.hidden) return;
         running = true;
         raf = requestAnimationFrame(loop);
       }
 
-      // onda expansiva (la usa el basurero al explotar)
+      // onda expansiva (la usa el basurero al explotar). x, y en coordenadas de pantalla.
       function pulse(x, y, force = 26, R = 460) {
         if (reduced) return;
         const R2 = R * R;
@@ -144,36 +175,24 @@
       }
 
       build();
+      window.addEventListener('scroll', queueDraw, { passive: true });
+      let rt;
+      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 120); });
       if (reduced) return { rebuild: build, pulse };
 
       function move(e) {
-        const r = section.getBoundingClientRect();
-        pointer.x = e.clientX - r.left;
-        pointer.y = e.clientY - r.top;
-        pointer.active = pointer.y >= 0 && pointer.y <= H;
+        pointer.x = e.clientX; pointer.y = e.clientY;
+        pointer.active = true;
         start();
       }
-      section.addEventListener('pointermove', move, { passive: true });
-      section.addEventListener('pointerdown', move, { passive: true });
-      section.addEventListener('pointerleave', () => { pointer.active = false; start(); });
-      section.addEventListener('pointercancel', () => { pointer.active = false; start(); });
-      window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { pointer.active = false; start(); } });
-      // al hacer scroll el cursor "se mueve" respecto a la malla
-      window.addEventListener('scroll', () => { if (pointer.active) start(); }, { passive: true });
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver((en) => {
-          visible = en[0].isIntersecting;
-          if (!visible) { running = false; cancelAnimationFrame(raf); } else start();
-        }).observe(section);
-      }
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
-
-      let rt;
-      window.addEventListener('resize', () => {
-        clearTimeout(rt);
-        rt = setTimeout(build, 120);
-      });
+      const leave = () => { pointer.active = false; start(); };
+      window.addEventListener('pointermove', move, { passive: true });
+      window.addEventListener('pointerdown', move, { passive: true });
+      document.documentElement.addEventListener('pointerleave', leave);
+      window.addEventListener('blur', leave);
+      window.addEventListener('pointercancel', leave);
+      window.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') leave(); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) queueDraw(); });
 
       return { rebuild: build, pulse };
     }
