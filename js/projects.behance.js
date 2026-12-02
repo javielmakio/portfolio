@@ -1,6 +1,6 @@
 /* =========================================================================
    PROYECTOS IMPORTADOS DE BEHANCE
-   Archivo generado por tools/behance-sync.mjs el 2026-12-02 01:48.
+   Archivo generado por tools/behance-sync.mjs el 2026-12-02 02:05.
    No lo edites a mano: se sobrescribe en cada sincronización.
    Para cambiar categoría, color, título u ocultar un proyecto usa
    js/config.js → behance.overrides (clave = behanceId).
@@ -19,10 +19,10 @@ window.BEHANCE_PROJECTS = [
       "01.jpg",
       "02.png",
       "03.png",
-      "04.gif",
+      "04.webp",
       "05.jpg",
       "06.jpg",
-      "07.gif",
+      "07.webp",
       "08.jpg",
       "09.webp",
       "10.webp",
@@ -40,7 +40,7 @@ window.BEHANCE_PROJECTS = [
       "22.webp",
       "23.webp",
       "24.png",
-      "25.gif",
+      "25.webp",
       "26.jpg",
       "27.jpg"
     ],
@@ -85,10 +85,10 @@ window.BEHANCE_PROJECTS = [
     "cover": "cover.gif",
     "gallery": [
       "01.png",
-      "02.gif",
+      "02.webp",
       "03.png",
-      "04.png",
-      "05.gif"
+      "04.webp",
+      "05.webp"
     ],
     "description": "Una transmisión especial de Radioacktiva en la que el programa El Gallo salió al aire durante tres días continuos, con humor, música y la participación de invitados especiales. Su objetivo fue celebrar con los oyentes la esencia del programa, generando una experiencia única que combinó radio, entretenimiento en vivo y un gran cierre con conciertos y actividades presenciales.",
     "credits": [],
@@ -202,7 +202,7 @@ window.BEHANCE_PROJECTS = [
     "gallery": [
       "01.webp",
       "02.webp",
-      "03.gif",
+      "03.webp",
       "04.webp",
       "05.png",
       "06.webp",
@@ -264,7 +264,7 @@ window.BEHANCE_PROJECTS = [
     "cover": "cover.webp",
     "gallery": [
       "01.webp",
-      "02.gif",
+      "02.webp",
       "03.webp",
       "04.webp"
     ],
@@ -356,7 +356,7 @@ window.BEHANCE_PROJECTS = [
     "ratio": "280/219",
     "cover": "cover.webp",
     "gallery": [
-      "01.jpg"
+      "01.webp"
     ],
     "description": "",
     "credits": [

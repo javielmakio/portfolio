@@ -102,10 +102,10 @@ window.SITE = {
     /* Collage: x, y y w en % del contenedor; rotate en grados; depth = intensidad de parallax.
        Coloca tus fotos en assets/about/ y cambia src. */
     photos: [
-      { src: 'assets/about/foto-01.svg', alt: 'Foto personal 1 (temporal)', x: 0,  y: 0,  w: 58, ratio: '87/100', rotate: -3,  depth: 0.6, caption: '' },
-      { src: 'assets/about/foto-02.svg', alt: 'Foto personal 2 (temporal)', x: 42, y: 15, w: 58, ratio: '87/100', rotate: 2.5, depth: 1.0, caption: '' },
-      { src: 'assets/about/foto-03.svg', alt: 'Foto personal 3 (temporal)', x: 0,  y: 46, w: 58, ratio: '87/100', rotate: -1.5,depth: 0.8, caption: '' },
-      { src: 'assets/about/foto-04.svg', alt: 'Foto personal 4 (temporal)', x: 42, y: 61, w: 58, ratio: '87/100', rotate: 3,   depth: 1.2, caption: '' }
+      { src: 'assets/about/foto-01.webp', alt: 'Javier frente a la Torre Eiffel en París', x: 0,  y: 0,  w: 54, ratio: '896/1195', rotate: -3,  depth: 0.6, caption: '' },
+      { src: 'assets/about/foto-02.webp', alt: 'Javier y su familia de espaldas frente al castillo de Disneyland París', x: 46, y: 11, w: 54, ratio: '3/4', rotate: 2.5, depth: 1.0, caption: '' },
+      { src: 'assets/about/foto-03.webp', alt: 'Javier haciendo una cara graciosa en una foto editada', x: 3,  y: 50, w: 48, ratio: '1/1', rotate: -2,  depth: 0.8, caption: '' },
+      { src: 'assets/about/foto-04.webp', alt: 'Javier sonriendo junto a una bebé con gafas de corazón', x: 54, y: 50, w: 42, ratio: '9/16', rotate: 3,   depth: 1.2, caption: '' }
     ]
   },
 
