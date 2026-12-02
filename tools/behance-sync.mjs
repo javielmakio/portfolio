@@ -354,7 +354,11 @@ async function main() {
    Para cambiar categoría, color, título u ocultar un proyecto usa
    js/config.js → behance.overrides (clave = behanceId).
    ========================================================================= */\n`;
-  await writeFile(join(BASE, 'js/projects.behance.js'), `${header}window.BEHANCE_PROJECTS = ${JSON.stringify(out, null, 2)};\n`);
+  // solo se escribe si cambió algo (evita commits vacíos en la sincronización automática)
+  const body = `window.BEHANCE_PROJECTS = ${JSON.stringify(out, null, 2)};\n`;
+  const prev = await readFile(join(BASE, 'js/projects.behance.js'), 'utf8').catch(() => '');
+  if (prev.endsWith(body)) { log(`\n✓ Sin cambios: ${out.length} proyecto(s) ya estaban al día`); return; }
+  await writeFile(join(BASE, 'js/projects.behance.js'), header + body);
   log(`\n✓ ${out.length} proyecto(s) escritos en js/projects.behance.js`);
   if (blocked) log(`ℹ Behance bloqueó la página completa de ${blocked} proyecto(s): se importaron con portada y enlace.\n  Puedes volver a intentarlo más tarde o desde otra red con --force.`);
 }
