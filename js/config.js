@@ -39,7 +39,7 @@ window.SITE = {
     username: 'javierV',             // behance.net/javierV
     mode: 'replace',                 // solo Behance (los de js/projects.js eran temporales)
     defaultCategory: '',             // categoría si Behance no la entrega ('' = sin etiqueta)
-    extra: [],                       // URLs de proyectos sueltos: ['https://www.behance.net/gallery/123/Nombre']
+    extra: ['https://www.behance.net/gallery/153803153/IA-Colombia'],                    // URLs de proyectos sueltos: ['https://www.behance.net/gallery/123/Nombre']
     /* Ajustes por proyecto (clave = behanceId, aparece en js/projects.behance.js):
        '123456': { category: 'Branding', color: 'pink', title: 'Otro título', client: 'Marca', year: '2024', hidden: true } */
     overrides: {

@@ -1,11 +1,55 @@
 /* =========================================================================
    PROYECTOS IMPORTADOS DE BEHANCE
-   Archivo generado por tools/behance-sync.mjs el 2026-12-02 01:24.
+   Archivo generado por tools/behance-sync.mjs el 2026-12-02 01:48.
    No lo edites a mano: se sobrescribe en cada sincronización.
    Para cambiar categoría, color, título u ocultar un proyecto usa
    js/config.js → behance.overrides (clave = behanceId).
    ========================================================================= */
 window.BEHANCE_PROJECTS = [
+  {
+    "folder": "behance-255442067",
+    "title": "Rebranding - Radioacktiva",
+    "client": "",
+    "category": "",
+    "color": "green",
+    "year": "2026",
+    "ratio": "101/79",
+    "cover": "cover.webp",
+    "gallery": [
+      "01.jpg",
+      "02.png",
+      "03.png",
+      "04.gif",
+      "05.jpg",
+      "06.jpg",
+      "07.gif",
+      "08.jpg",
+      "09.webp",
+      "10.webp",
+      "11.webp",
+      "12.jpg",
+      "13.webp",
+      "14.webp",
+      "15.webp",
+      "16.jpg",
+      "17.webp",
+      "18.webp",
+      "19.webp",
+      "20.jpg",
+      "21.webp",
+      "22.webp",
+      "23.webp",
+      "24.png",
+      "25.gif",
+      "26.jpg",
+      "27.jpg"
+    ],
+    "description": "",
+    "credits": [],
+    "link": "https://www.behance.net/gallery/255442067/Rebranding-Radioacktiva",
+    "behanceId": "255442067",
+    "source": "behance"
+  },
   {
     "folder": "behance-188716521",
     "title": "Un País con Contexto - El País",
@@ -15,7 +59,10 @@ window.BEHANCE_PROJECTS = [
     "year": "2024",
     "ratio": "23/18",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp"
+    ],
     "description": "El país de España ve a Colombia como un territorio próspero para crear un nuevo equipo editorial que escriba para toda Latino América.",
     "credits": [
       {
@@ -36,7 +83,13 @@ window.BEHANCE_PROJECTS = [
     "year": "2025",
     "ratio": "101/79",
     "cover": "cover.gif",
-    "gallery": [],
+    "gallery": [
+      "01.png",
+      "02.gif",
+      "03.png",
+      "04.png",
+      "05.gif"
+    ],
     "description": "Una transmisión especial de Radioacktiva en la que el programa El Gallo salió al aire durante tres días continuos, con humor, música y la participación de invitados especiales. Su objetivo fue celebrar con los oyentes la esencia del programa, generando una experiencia única que combinó radio, entretenimiento en vivo y un gran cierre con conciertos y actividades presenciales.",
     "credits": [],
     "link": "https://www.behance.net/gallery/235368017/El-maraton-del-Gallo-de-Radioacktiva",
@@ -52,7 +105,16 @@ window.BEHANCE_PROJECTS = [
     "year": "2020",
     "ratio": "239/187",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp"
+    ],
     "description": "",
     "credits": [
       {
@@ -69,11 +131,22 @@ window.BEHANCE_PROJECTS = [
     "title": "On fire Refisal - Young Lions Colombia 2024",
     "client": "",
     "category": "",
-    "color": "orange",
+    "color": "lime",
     "year": "2024",
     "ratio": "101/79",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp"
+    ],
     "description": "Convertimos la reacción de en las stories de familia y amigos en un nuevo medio que inicia un chat entre él parrillero, el motivo de celebración y Refisal, encendiendo así el fuego de una buena parrillada.",
     "credits": [
       {
@@ -94,7 +167,18 @@ window.BEHANCE_PROJECTS = [
     "year": "2023",
     "ratio": "1007/788",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp"
+    ],
     "description": "",
     "credits": [
       {
@@ -115,7 +199,17 @@ window.BEHANCE_PROJECTS = [
     "year": "2025",
     "ratio": "23/18",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.gif",
+      "04.webp",
+      "05.png",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp"
+    ],
     "description": "Una campaña que no busca inventar algo nuevo, sino reafirmar lo que nos hace únicos: primicia, credibilidad y opinión que deja huella, pero también tendencias, entretenimiento y una voz que conecta con todas las generaciones. Es una declaración de identidad, pensada para que cada colombiano se reconecte con la esencia de W Radio.",
     "credits": [
       {
@@ -136,7 +230,18 @@ window.BEHANCE_PROJECTS = [
     "year": "2020",
     "ratio": "809/632",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.webp",
+      "04.webp",
+      "05.webp",
+      "06.webp",
+      "07.webp",
+      "08.webp",
+      "09.webp",
+      "10.webp"
+    ],
     "description": "",
     "credits": [
       {
@@ -157,7 +262,12 @@ window.BEHANCE_PROJECTS = [
     "year": "2025",
     "ratio": "101/79",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.gif",
+      "03.webp",
+      "04.webp"
+    ],
     "description": "",
     "credits": [
       {
@@ -178,7 +288,34 @@ window.BEHANCE_PROJECTS = [
     "year": "2022",
     "ratio": "500/391",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.webp",
+      "02.webp",
+      "03.png",
+      "04.png",
+      "05.png",
+      "06.jpg",
+      "07.jpg",
+      "08.jpg",
+      "09.jpg",
+      "10.jpg",
+      "11.jpg",
+      "12.jpg",
+      "13.jpg",
+      "14.jpg",
+      "15.webp",
+      "16.png",
+      "17.png",
+      "18.png",
+      "19.png",
+      "20.png",
+      "21.png",
+      "22.png",
+      "23.png",
+      "24.png",
+      "25.webp",
+      "26.webp"
+    ],
     "description": "",
     "credits": [],
     "link": "https://www.behance.net/gallery/137560705/Jingle-Bell-Rock-2021",
@@ -194,7 +331,10 @@ window.BEHANCE_PROJECTS = [
     "year": "2022",
     "ratio": "1003/785",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.png",
+      "02.png"
+    ],
     "description": "¡Qué visaje la vida! Nace con el propósito de convertirse en una compañía para la generación que ha olvidado conectar con las personas por estar solitariamente conectadas con sus\npantallas sin salir de casa.",
     "credits": [
       {
@@ -211,11 +351,13 @@ window.BEHANCE_PROJECTS = [
     "title": "Superstar Time Capsule",
     "client": "",
     "category": "",
-    "color": "purple",
+    "color": "orange",
     "year": "2022",
     "ratio": "280/219",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.jpg"
+    ],
     "description": "",
     "credits": [
       {
@@ -232,11 +374,17 @@ window.BEHANCE_PROJECTS = [
     "title": "IA Colombia",
     "client": "",
     "category": "",
-    "color": "orange",
-    "year": "2022",
+    "color": "lime",
+    "year": "",
     "ratio": "308/241",
     "cover": "cover.webp",
-    "gallery": [],
+    "gallery": [
+      "01.jpg",
+      "02.jpg",
+      "03.jpg",
+      "04.jpg",
+      "05.jpg"
+    ],
     "description": "",
     "credits": [],
     "link": "https://www.behance.net/gallery/153803153/IA-Colombia",
