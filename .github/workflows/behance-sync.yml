@@ -1,0 +1,33 @@
+# Sincroniza los proyectos de Behance y las galerías.
+# Se ejecuta cuando subes imágenes a assets/projects/, una vez al día,
+# y cuando lo lanzas a mano desde la pestaña Actions.
+name: Sincronizar Behance
+on:
+  push:
+    branches: [main]
+    paths: ["assets/projects/**", "js/config.js"]
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: behance-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/behance-sync.mjs
+      - name: Guardar cambios
+        run: |
+          git config user.name "behance-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A js/projects.behance.js assets/projects
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualizar proyectos y galerías de Behance"
+          git push

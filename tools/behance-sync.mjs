@@ -279,7 +279,8 @@ async function main() {
     const folder = `behance-${p.id}`;
     const dir = join(BASE, 'assets/projects', folder);
     await mkdir(dir, { recursive: true });
-    if (FORCE) for (const f of await readdir(dir)) await rm(join(dir, f), { force: true });
+    // --force solo borra lo que descarga el script (cover.* y be-*); tus imágenes se respetan
+    if (FORCE) for (const f of await readdir(dir)) if (/^(cover|be-\d+)\./.test(f)) await rm(join(dir, f), { force: true });
     let coverInfo;
     try { coverInfo = await download(cover, dir, 'cover'); }
     catch (e) { log(`  ✗ no se pudo descargar la portada (${e.message})`); continue; }
@@ -299,9 +300,14 @@ async function main() {
       } catch (e) { dbg(`portada en alta: ${e.message}`); }
     }
 
-    const gallery = [];
-    for (const [k, url] of page.gallery.slice(0, MAX_IMAGES).entries()) {
-      try { gallery.push((await download(url, dir, String(k + 1).padStart(2, '0'))).file); await sleep(120); }
+    // Galería: si pusiste imágenes propias en la carpeta del proyecto, se usan esas
+    // (en orden alfabético: 01.jpg, 02.jpg…). Si no, las que se puedan leer de Behance.
+    const own = (await readdir(dir))
+      .filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f) && !/^(cover|be-\d+)\./i.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const gallery = [...own];
+    if (!own.length) for (const [k, url] of page.gallery.slice(0, MAX_IMAGES).entries()) {
+      try { gallery.push((await download(url, dir, `be-${String(k + 1).padStart(2, '0')}`)).file); await sleep(120); }
       catch (e) { dbg(`imagen ${k + 1}: ${e.message}`); }
     }
 
@@ -327,7 +333,7 @@ async function main() {
       behanceId: p.id,
       source: 'behance'
     });
-    log(`  ✓ portada${gallery.length ? ` + ${gallery.length} imágenes` : ' (galería no disponible: se enlaza a Behance)'}`);
+    log(`  ✓ portada${gallery.length ? ` + ${gallery.length} imágenes${own.length ? ' (tuyas)' : ''}` : ' (galería no disponible: se enlaza a Behance)'}`);
     await sleep(300);
   }
 
@@ -338,6 +344,8 @@ async function main() {
       if (d.startsWith('behance-') && !keep.has(d)) { await rm(join(BASE, 'assets/projects', d), { recursive: true, force: true }); log(`  − eliminado ${d}`); }
     }
   }
+
+  if (!out.length) { log('✗ No se pudo importar ningún proyecto; no se modifica js/projects.behance.js'); process.exit(1); }
 
   const header = `/* =========================================================================
    PROYECTOS IMPORTADOS DE BEHANCE
