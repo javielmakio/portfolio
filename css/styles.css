@@ -850,7 +850,7 @@ html.is-locked { overflow: hidden; }
 }
 /* logos: cualquier color se convierte en un solo tono */
 .marquee__logo {
-  height: 60%; width: auto; max-width: 180px; object-fit: contain;
+  height: calc(46% * var(--k, 1)); width: auto; max-width: 200px; object-fit: contain;
   filter: grayscale(1) brightness(0);
 }
 @keyframes marquee { to { transform: translateX(-50%); } }

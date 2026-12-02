@@ -532,6 +532,14 @@
   /* ---------------------------------------------------------------------
      7. ETIQUETAS CON FÍSICA (espera a las fuentes para medir bien)
      --------------------------------------------------------------------- */
+  // en pantallas pequeñas se limita la cantidad para que la pila no tape el nombre
+  function heroItems() {
+    const tags = SITE.tags || [], skills = SITE.skills || [];
+    const lim = SITE.heroMobile || {};
+    if (window.innerWidth >= 640) return { tags, skills };
+    return { tags: tags.slice(0, lim.tags || tags.length), skills: skills.slice(0, lim.skills || skills.length) };
+  }
+
   function initTags() {
     const container = $('#tags');
     const binCfg = SITE.bin || {};
@@ -539,7 +547,7 @@
     if (binEl && binCfg.enabled === false) binEl.remove();
     const go = () => window.TagPhysics && window.TagPhysics.init(
       container,
-      { tags: SITE.tags || [], skills: SITE.skills || [] },
+      heroItems(),
       {
         reducedMotion: reduced(),
         bin: binCfg.enabled === false ? null : binEl,
@@ -579,6 +587,15 @@
     let copy = list.map((c) => item(c, true)).join('');
     if (list.length < 6) { set += copy; copy += copy; }
     $('.marquee__track', box).innerHTML = set + copy;
+    // equilibrio óptico: los logos anchos se reducen y los cuadrados crecen un poco
+    box.querySelectorAll('.marquee__logo').forEach((img) => {
+      const fit = () => {
+        if (!img.naturalWidth) return;
+        const k = Math.sqrt(2.6 / (img.naturalWidth / img.naturalHeight));
+        img.style.setProperty('--k', Math.max(0.7, Math.min(1.45, k)).toFixed(3));
+      };
+      img.complete ? fit() : img.addEventListener('load', fit, { once: true });
+    });
     box.style.setProperty('--speed', `${Number(cfg.speed) || 45}s`);
   }
 

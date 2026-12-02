@@ -24,8 +24,19 @@ window.SITE = {
     { text: 'Visual Identity',   color: 'orange' },
     { text: 'Digital Design',    color: 'pink'   },
     { text: 'Audiovisual',       color: 'teal'   },
-    { text: 'Web Design',        color: 'red'    }
+    { text: 'Web Design',        color: 'red'    },
+    { text: 'Social Media',      color: 'green'  },
+    { text: 'Key Visual',        color: 'yellow' },
+    { text: 'Illustration',      color: 'pink'   },
+    { text: 'Rebranding',        color: 'teal'   },
+    { text: 'Brand Strategy',    color: 'orange' },
+    { text: 'Content Creation',  color: 'lime'   },
+    { text: 'Campaigns',         color: 'purple' }
   ],
+
+  /* En pantallas pequeñas solo se muestran los primeros N para que la pila
+     no tape el nombre. Agrega lo más importante arriba en cada lista. */
+  heroMobile: { tags: 8, skills: 17 },
 
   /* PROYECTOS DESDE BEHANCE
      1. Pon tu usuario (el de behance.net/USUARIO).
@@ -66,13 +77,22 @@ window.SITE = {
     title: 'Marcas con las que he trabajado',
     speed: 45,                       // segundos por vuelta (más alto = más lento)
     list: [
-      { name: 'Radioacktiva', logo: '' },
-      { name: 'El País',      logo: '' },
-      { name: 'W Radio',      logo: '' },
-      { name: 'LOS40',        logo: '' },
-      { name: 'VISA',         logo: '' },
-      { name: 'Refisal',      logo: '' },
-      { name: 'Éxito',        logo: '' }
+      { name: 'Radioacktiva',      logo: 'assets/clients/radioacktiva.png' },
+      { name: 'El País',           logo: 'assets/clients/el-pais.png' },
+      { name: 'Caracol Radio',     logo: 'assets/clients/caracol-radio.png' },
+      { name: 'LOS40',             logo: 'assets/clients/los40.png' },
+      { name: 'Win Sports',        logo: 'assets/clients/win-sports.png' },
+      { name: 'Tropicana',         logo: 'assets/clients/tropicana.png' },
+      { name: 'Bésame',            logo: 'assets/clients/besame.png' },
+      { name: 'AS',                logo: 'assets/clients/as.svg' },
+      { name: 'PHD',               logo: 'assets/clients/phd.png' },
+      { name: 'Prosegur',          logo: 'assets/clients/prosegur.png' },
+      { name: 'América Solidaria', logo: 'assets/clients/america-solidaria.png' },
+      { name: '15 Minutos',        logo: 'assets/clients/15-minutos.png' },
+      { name: 'Bunny Studio',      logo: 'assets/clients/bunny-studio.png' },
+      { name: 'Lotengo Marketing Lab', logo: 'assets/clients/lotengo.svg' },
+      { name: 'Cliente M',         logo: 'assets/clients/cliente-m.png' },   // ⚠ pon el nombre real (texto alternativo)
+      { name: 'Cliente T',         logo: 'assets/clients/cliente-t.png' }    // ⚠ pon el nombre real (texto alternativo)
     ]
   },
 
@@ -85,7 +105,8 @@ window.SITE = {
      level: 0–100   ⚠ REEMPLAZAR por tus porcentajes reales (los actuales son de ejemplo)
      icon disponibles: illustrator, photoshop, aftereffects, premiere, indesign, lightroom, xd,
        creativecloud, adobe, figma, blender, cinema4d, vscode, powerpoint, canva, notion,
-       camera, pen, motion
+       camera, pen, motion, audition, acrobat, davinci, framer, webflow, wordpress,
+       instagram-logo, tiktok, meta, chatgpt, miro
      color: green | yellow | purple | orange | lime | pink | teal | red */
   skills: [
     { name: 'Illustrator',    icon: 'illustrator',   level: 95, color: 'orange' },
@@ -104,7 +125,19 @@ window.SITE = {
     { name: 'PowerPoint',     icon: 'powerpoint',    level: 85, color: 'orange' },
     { name: 'Canva',          icon: 'canva',         level: 85, color: 'lime'   },
     { name: 'Fotografía',     icon: 'camera',        level: 80, color: 'yellow' },
-    { name: 'Copywriting',    icon: 'pen',           level: 75, color: 'purple' }
+    { name: 'Copywriting',    icon: 'pen',           level: 75, color: 'purple' },
+    { name: 'Audition',       icon: 'audition',      level: 70, color: 'teal'   },
+    { name: 'Acrobat',        icon: 'acrobat',       level: 85, color: 'red'    },
+    { name: 'DaVinci Resolve',icon: 'davinci',       level: 60, color: 'purple' },
+    { name: 'Framer',         icon: 'framer',        level: 55, color: 'pink'   },
+    { name: 'Webflow',        icon: 'webflow',       level: 55, color: 'teal'   },
+    { name: 'WordPress',      icon: 'wordpress',     level: 65, color: 'yellow' },
+    { name: 'Instagram',      icon: 'instagram-logo',level: 90, color: 'orange' },
+    { name: 'TikTok',         icon: 'tiktok',        level: 80, color: 'green'  },
+    { name: 'Meta Ads',       icon: 'meta',          level: 70, color: 'lime'   },
+    { name: 'ChatGPT',        icon: 'chatgpt',       level: 85, color: 'yellow' },
+    { name: 'Notion',         icon: 'notion',        level: 75, color: 'pink'   },
+    { name: 'Miro',           icon: 'miro',          level: 75, color: 'orange' }
   ],
 
   /* SOBRE MÍ — texto tomado de tu diseño de referencia. Edítalo libremente. */
