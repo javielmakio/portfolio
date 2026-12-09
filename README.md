@@ -181,3 +181,13 @@ En `js/config.js` → `contact`:
 ## Versión de los archivos (caché del navegador)
 
 En `index.html`, los archivos CSS y JS llevan `?v=AAAAMMDDx` al final. GitHub Pages permite que el navegador guarde una copia por 10 minutos. Cuando cambies estilos o código, sube ese número en todas las líneas (por ejemplo, de `20261202b` a `20261203a`) para que los visitantes vean la versión nueva de inmediato.
+
+## Herramientas privadas (no aparecen en el menú)
+
+- **Firma de correo:** `/firma/`. Vista previa, botón para copiarla e instrucciones para Gmail, Outlook y Apple Mail.
+- **Cuenta de cobro:** `/cuenta-de-cobro/`. Formulario que genera el PDF con el membrete: escribe el valor en letras, permite varios conceptos con total, datos para el pago, firma manuscrita (imagen) y notas.
+  - Todo se genera en el navegador con jsPDF (`js/vendor/jspdf.umd.min.js`) y la fuente Montserrat incrustada (`assets/fonts`, licencia OFL).
+  - Los datos personales (cédula, dirección, banco, firma) **no están en el código**: se guardan solo en el navegador de quien usa la herramienta (`localStorage`). El botón "Borrar mis datos guardados" los elimina.
+  - El encabezado y el pie salen de `assets/membrete/encabezado.png` y `pie.png`.
+
+Ambas páginas tienen `noindex`, así que no aparecen en los buscadores.

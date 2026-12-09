@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cuenta de cobro — Javier Velásquez</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pixelify+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#151515; --ink-2:#555552; --paper:#fff; --line:rgba(21,21,21,.14); --soft:#f4f4f1; --yellow:#F4EE55; --red:#FF5A2E; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); font-family: Montserrat, system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+      background: var(--paper);
+      background-image: linear-gradient(rgba(21,21,21,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21,21,21,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 40px 16px 64px; }
+    .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+    h1 { font-family: 'Pixelify Sans', monospace; font-weight: 400; font-size: clamp(32px, 5vw, 52px); line-height: 1; margin: 0 0 8px; }
+    .lead { margin: 0; color: var(--ink-2); max-width: 60ch; }
+    .back { color: var(--ink); font-weight: 700; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 18px 40px -30px rgba(0,0,0,.35); }
+    fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+    legend { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; margin-bottom: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    legend::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+    legend small { margin-left: auto; font-weight: 600; text-transform: none; color: var(--ink-2); font-size: 11px; }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .row.three { grid-template-columns: 1.2fr .8fr 1fr; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field span { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+    input, select, textarea {
+      font: inherit; color: var(--ink); width: 100%;
+      background: var(--soft); border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; resize: vertical;
+      transition: border-color .2s, background-color .2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
+    .item { display: grid; grid-template-columns: minmax(0, 1fr) 150px 34px; gap: 10px; align-items: end; margin-bottom: 10px; }
+    .grow { min-width: 0; }
+    .icon-btn { width: 34px; height: 42px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; }
+    .icon-btn:hover { background: var(--ink); color: #fff; }
+    .link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; color: var(--ink); }
+    .sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #faf7c4; border: 1px solid rgba(21,21,21,.15); }
+    .sum b { font-size: 22px; }
+    .sum span { font-size: 12px; font-weight: 600; }
+    .firma { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #firma-preview { width: 160px; height: 60px; border: 1px dashed var(--line); border-radius: 8px; display: grid; place-items: center; background: #fff; color: var(--ink-2); font-size: 12px; overflow: hidden; }
+    #firma-preview img { max-width: 100%; max-height: 100%; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    .btn { font: inherit; font-weight: 700; font-size: 14px; border: 0; border-radius: 10px; padding: 13px 22px; cursor: pointer; background: var(--ink); color: #fff; transition: background .25s, color .25s, transform .3s; }
+    .btn:hover { background: var(--yellow); color: var(--ink); }
+    .btn:active { transform: scale(.97); }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn.ghost:hover { background: var(--ink); color: #fff; }
+    .status { font-size: 13px; font-weight: 600; min-height: 1.2em; }
+    .preview { position: sticky; top: 20px; }
+    .preview .panel { padding: 12px; }
+    #preview { display: block; width: 100%; aspect-ratio: 210 / 297; border: 0; border-radius: 10px; background: var(--soft); }
+    .no-preview { display: grid; gap: 6px; place-content: center; text-align: center; aspect-ratio: 210 / 297; max-height: 60vh; width: 100%; padding: 24px; border-radius: 10px; background: var(--soft); color: var(--ink-2); font-size: 13px; }
+    .no-preview b { color: var(--ink); }
+    .privacy { margin-top: 14px; font-size: 12px; color: var(--ink-2); }
+    .privacy b { color: var(--ink); }
+    .note { font-size: 12px; color: var(--ink-2); margin: -4px 0 10px; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .preview { position: static; }
+    }
+    @media (max-width: 560px) {
+      .row, .row.three { grid-template-columns: 1fr; }
+      .item { grid-template-columns: minmax(0, 1fr) 34px; }
+      .item .money { grid-column: 1; }
+      .item [data-remove] { grid-row: 1; grid-column: 2; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Cuenta de cobro</h1>
+        <p class="lead">Llena los datos y descarga el PDF con tu membrete. El valor en letras se escribe solo.</p>
+      </div>
+      <a class="back" href="../">← Volver al portafolio</a>
+    </div>
+
+    <div class="grid">
+      <form class="panel" id="form" autocomplete="on" onsubmit="return false">
+        <fieldset>
+          <legend>La cuenta</legend>
+          <div class="row three">
+            <label class="field"><span>Ciudad</span><input name="ciudad" value="Bogotá D.C."></label>
+            <label class="field"><span>Fecha</span><input name="fecha" type="date"></label>
+            <label class="field"><span>Referencia</span><input name="ref" placeholder="DEC012026"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cliente</legend>
+          <div class="row three">
+            <label class="field" style="grid-column: span 1"><span>Nombre o empresa</span><input name="cliente" list="clientes-list" placeholder="América Solidaria"></label>
+            <label class="field"><span>Documento</span>
+              <select name="clienteTipo"><option>NIT</option><option>C.C.</option><option>C.E.</option></select></label>
+            <label class="field"><span>Número</span><input name="clienteId" placeholder="900.267.290-0"></label>
+          </div>
+          <datalist id="clientes-list"></datalist>
+        </fieldset>
+
+        <fieldset>
+          <legend>Por concepto de</legend>
+          <div id="items"></div>
+          <button type="button" class="link-btn" id="add-item">+ Agregar otro concepto</button>
+          <div class="sum" aria-live="polite"><b id="total">$0</b><span id="total-letras">CERO PESOS M/CTE</span></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tus datos <small>Se guardan solo en este navegador</small></legend>
+          <div class="row">
+            <label class="field"><span>Nombre completo</span><input name="nombre" autocomplete="name" placeholder="Nombre y apellidos completos"></label>
+            <label class="field"><span>Teléfono</span><input name="telefono" autocomplete="tel" value="312 514 5151"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>Cédula</span><input name="cc" inputmode="numeric" placeholder="Número de cédula"></label>
+            <label class="field"><span>Expedida en</span><input name="ccLugar" value="Bogotá"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>Dirección</span><input name="direccion" autocomplete="street-address" placeholder="Tu dirección"></label>
+            <label class="field"><span>Actividad económica (CIIU)</span><input name="actividad" value="7310"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Datos para el pago <small>Opcional</small></legend>
+          <div class="row three">
+            <label class="field"><span>Banco</span><input name="banco" placeholder="Ej.: Bancolombia"></label>
+            <label class="field"><span>Tipo de cuenta</span>
+              <select name="tipoCuenta"><option>Ahorros</option><option>Corriente</option></select></label>
+            <label class="field"><span>Número de cuenta</span><input name="numeroCuenta" inputmode="numeric"></label>
+          </div>
+          <p class="note">Si lo dejas vacío, esta sección no aparece en el PDF.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Firma</legend>
+          <div class="row">
+            <label class="field"><span>Nombre en la firma</span><input name="firmaNombre" value="Javier Velásquez"></label>
+            <label class="field"><span>Cargo</span><input name="firmaCargo" value="Director de arte / Estratega creativo / Diseñador gráfico"></label>
+          </div>
+          <div class="firma">
+            <div id="firma-preview"><span>Sin firma</span></div>
+            <label class="btn ghost" for="firma-file" style="cursor:pointer">Subir firma (imagen)</label>
+            <input type="file" id="firma-file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" class="link-btn" id="firma-quitar" hidden>Quitar</button>
+          </div>
+          <p class="note" style="margin-top:8px">Opcional: una foto o escaneo de tu firma, idealmente PNG con fondo transparente.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Notas <small>Opcional</small></legend>
+          <label class="field"><span>Se agregan al final del documento</span><textarea name="notas" rows="2" placeholder="Ej.: Declaro que no soy responsable de IVA."></textarea></label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn" id="descargar">Descargar PDF</button>
+          <button type="button" class="btn ghost" id="nueva">Nueva cuenta</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="privacy"><b>Privacidad:</b> todo se genera en tu navegador; nada se envía a internet. Tus datos se guardan solo en este dispositivo para la próxima vez. <button type="button" class="link-btn" id="olvidar">Borrar mis datos guardados</button></p>
+      </form>
+
+      <div class="preview">
+        <div class="panel"><iframe id="preview" title="Vista previa del PDF"></iframe></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/vendor/jspdf.umd.min.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
