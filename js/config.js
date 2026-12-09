@@ -184,7 +184,7 @@ window.SITE = {
     formService: 'formsubmit',
     formEndpoint: '',
     /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
-    cv: 'assets/cv/cv-javier-velasquez.pdf',
+    cv: 'assets/cv/CV-Javier-Velasquez-2026.pdf',   // si actualizas el CV, súbelo con otro nombre y cámbialo aquí
     /* Redes: icon = linkedin | whatsapp | instagram | behance | dribbble | x. url vacía = no se muestra */
     socials: [
       { label: 'WhatsApp +57 312 514 5151', icon: 'whatsapp', url: 'https://wa.me/573125145151' },
