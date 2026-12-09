@@ -391,6 +391,17 @@
       status.textContent = msg;
       status.className = `form__status${type ? ' is-' + type : ''}`;
     }
+    // alternativa si el servicio falla: botón que abre el correo con el mensaje ya escrito
+    function mailFallback(data) {
+      const subject = `Proyecto — ${data.name}`;
+      const body = `${data.message}\n\n— ${data.name}\n${data.email}`;
+      const a = document.createElement('a');
+      a.className = 'form__fallback';
+      a.href = `mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      a.textContent = 'Enviar por correo';
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(a);
+    }
     form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -429,11 +440,21 @@
             })
           });
           const out = await res.json().catch(() => ({}));
-          if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || res.status);
+          const msg = String(out.message || '');
+          // primer uso de FormSubmit: el dueño debe activar el formulario desde su correo
+          if (/activat/i.test(msg)) {
+            setStatus('El formulario se está activando. Mientras tanto, puedes enviar tu mensaje por correo:', 'error');
+            mailFallback(data);
+            console.warn('FormSubmit:', msg);
+            return;
+          }
+          if (!res.ok || out.success === 'false' || out.success === false) throw new Error(msg || `HTTP ${res.status}`);
           form.reset();
           setStatus('¡Gracias! Tu mensaje fue enviado. Te responderé pronto.', 'ok');
-        } catch (_) {
-          setStatus(`No se pudo enviar. Escríbeme directamente a ${c.email}.`, 'error');
+        } catch (err) {
+          console.warn('No se pudo enviar el formulario:', err && err.message);
+          setStatus('No se pudo enviar desde aquí. Puedes mandarlo por correo con un clic:', 'error');
+          mailFallback(data);
         } finally {
           btn.disabled = false;
         }

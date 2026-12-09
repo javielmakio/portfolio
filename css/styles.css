@@ -893,3 +893,5 @@ html.has-mesh .work { background: transparent; }
   font-weight: 700;
 }
 .hero__role { font-size: clamp(11px, 1.05vw, 14px); }
+.form__fallback { color: var(--paper); font-weight: 700; text-decoration: underline; white-space: nowrap; }
+.form__fallback:hover { color: var(--yellow); }
