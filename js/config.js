@@ -184,7 +184,7 @@ window.SITE = {
        con el mensaje ya escrito. */
     phone: '+57 312 514 5151',        // WhatsApp (se muestra en el modal y abre el chat)
     formService: 'web3forms',
-    web3formsKey: '',                 // ⚠ pega aquí la clave de web3forms.com
+    web3formsKey: 'e22a7cf9-bb46-4d88-aaf0-1494a767bc5d',   // clave pública de web3forms.com (solo permite enviarte mensajes)
     formEndpoint: '',
     /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
     cv: 'assets/cv/CV-Javier-Velasquez-2026.pdf',   // si actualizas el CV, súbelo con otro nombre y cámbialo aquí
