@@ -176,12 +176,15 @@ window.SITE = {
     heading: 'Construyamos juntos',
     email: 'javier16201@gmail.com',   // se muestra en el modal y recibe los mensajes del formulario
     /* Envío del formulario:
-       formService 'formsubmit' → los mensajes llegan al correo de arriba a través de formsubmit.co
-       (la primera vez llega un correo de activación: hay que abrirlo y pulsar "Activate Form").
+       formService 'web3forms'  → los mensajes llegan al correo con el que creaste la clave en web3forms.com.
+                                  Pega la clave en web3formsKey (es pública, está hecha para ir en el sitio).
+       formService 'formsubmit' → formsubmit.co con el correo de arriba (requiere activación por correo).
        formEndpoint: URL de otro servicio (Formspree, Getform…); si se llena, tiene prioridad.
-       Ambos vacíos = el formulario abre el cliente de correo del visitante. */
+       Sin servicio configurado (o web3forms sin clave) = el formulario abre el correo del visitante
+       con el mensaje ya escrito. */
     phone: '+57 312 514 5151',        // WhatsApp (se muestra en el modal y abre el chat)
-    formService: 'formsubmit',
+    formService: 'web3forms',
+    web3formsKey: '',                 // ⚠ pega aquí la clave de web3forms.com
     formEndpoint: '',
     /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
     cv: 'assets/cv/CV-Javier-Velasquez-2026.pdf',   // si actualizas el CV, súbelo con otro nombre y cámbialo aquí

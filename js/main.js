@@ -417,10 +417,24 @@
       // campo trampa lleno = bot: se finge éxito y no se envía nada
       if (data._honey) { form.reset(); setStatus('¡Gracias! Tu mensaje fue enviado.', 'ok'); return; }
 
-      // Servicio de formularios: FormSubmit (formsubmit.co) con el correo de config.js,
-      // o cualquier otro endpoint que se ponga en formEndpoint.
-      const endpoint = c.formEndpoint || (c.formService === 'formsubmit' && c.email
-        ? `https://formsubmit.co/ajax/${encodeURIComponent(c.email)}` : '');
+      // Servicio de formularios (config.js → contact):
+      //   'web3forms'  → api.web3forms.com con la clave web3formsKey (recomendado)
+      //   'formsubmit' → formsubmit.co con el correo de config.js
+      //   formEndpoint → cualquier otro servicio; si se llena, tiene prioridad.
+      const subjectLine = `Nuevo mensaje desde tu portafolio — ${data.name}`;
+      let endpoint = '', payload = null;
+      if (c.formEndpoint) {
+        endpoint = c.formEndpoint;
+        payload = { name: data.name, email: data.email, message: data.message, _subject: subjectLine };
+      } else if (c.formService === 'web3forms' && c.web3formsKey) {
+        endpoint = 'https://api.web3forms.com/submit';
+        payload = { access_key: c.web3formsKey, subject: subjectLine, from_name: 'Portafolio — Javier Velásquez',
+          name: data.name, email: data.email, replyto: data.email, message: data.message, botcheck: '' };
+      } else if (c.formService === 'formsubmit' && c.email) {
+        endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(c.email)}`;
+        payload = { nombre: data.name, email: data.email, mensaje: data.message, _replyto: data.email,
+          _subject: subjectLine, _template: 'table', _captcha: 'false' };
+      }
       if (endpoint) {
         const btn = form.querySelector('[type="submit"]');
         btn.disabled = true;
@@ -429,15 +443,7 @@
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              nombre: data.name,
-              email: data.email,
-              mensaje: data.message,
-              _replyto: data.email,
-              _subject: `Nuevo mensaje desde tu portafolio — ${data.name}`,
-              _template: 'table',
-              _captcha: 'false'
-            })
+            body: JSON.stringify(payload)
           });
           const out = await res.json().catch(() => ({}));
           const msg = String(out.message || '');
