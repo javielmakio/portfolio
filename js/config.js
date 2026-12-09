@@ -143,12 +143,14 @@ window.SITE = {
   /* SOBRE MÍ — texto tomado de tu diseño de referencia. Edítalo libremente. */
   about: {
     intro: [
-      'Soy diseñador de producto integral con 5 años de experiencia en agencias, empresas y trabajos ocasionales como freelance.',
-      'He trabajado en sitios web, plataformas SaaS, aplicaciones móviles, paneles de control y sistemas de diseño. Suelo situarme entre la lógica de la experiencia de usuario (UX) y el diseño de la interfaz de usuario (UI): me gusta descubrir cómo deberían funcionar las cosas, qué las hace confusas y cómo convertirlas en algo claro y fácil de usar.'
+      'Soy director de arte con más de 5 años de experiencia en estrategia creativa, conceptualización y producción audiovisual. Me apasiona crear contenido innovador y dirigir el arte de proyectos para medios digitales y tradicionales.',
+      'Desde 2019 trabajo en PRISA Media Colombia, donde lidero la estrategia gráfica y conceptual de medios como W Radio, Caracol Radio, El País, Canal 1, AS.com, Radioacktiva, Bésame, Tropicana y LOS40.'
     ],
     blocks: [
-      { title: 'En mi puesto actual', text: 'Trabajo principalmente con herramientas B2B complejas, con flujos de trabajo densos, casos excepcionales, regulaciones y compensaciones. Estos productos suelen considerarse simplemente funcionales, pero creo que merecen el mismo cuidado, claridad y acabado visual que cualquier producto orientado al consumidor.' },
-      { title: 'Mi proceso', text: 'Normalmente empiezo haciendo muchas preguntas e intentando comprender qué es lo que realmente causa el problema antes de pasar a las pantallas. Me gusta mapear cómo se conectan las cosas, encontrar dónde se rompe el flujo y probar los puntos débiles antes de que los usuarios los encuentren. Pensar demasiado resulta útil aquí :)' },
+      { title: 'Dirección de arte inhouse · 2022 – hoy', text: 'En PRISA Media Colombia desarrollo branding, comerciales de TV, motion graphics, piezas digitales y estrategias publicitarias. También creo contenido para radio, diseño avisos de prensa y participo en premios de publicidad y mercadeo.' },
+      { title: 'Estratega creativo · 2019 – hoy', text: 'Desarrollo propuestas comerciales creativas y diferenciales para agencias y marcas nacionales, e implemento productos y campañas de contenido digital, radial y experiencias comerciales.' },
+      { title: 'Freelance', text: 'He trabajado con Lotengo Marketing Lab, Bunny Studio, PHD, ITGA Ingeniería, entre otros, desarrollando piezas digitales, revisando proyectos gráficos y creando logotipos e identidades visuales para distintas campañas.' },
+      { title: 'Formación', text: 'Diseñador gráfico de la Corporación Universitaria Minuto de Dios, con diplomados en Dirección de Arte (Nogma, Escuela de Creatividad e Innovación) y en Diseño Gráfico para la Web (Corporación Universitaria Minuto de Dios).' },
       { title: 'Cuando no estoy diseñando', text: 'Normalmente me encontrarás dibujando, planeando mi próximo viaje, siguiendo los chismes de famosos (mi placer culpable).' }
     ],
     disciplines: [
@@ -182,7 +184,7 @@ window.SITE = {
     formService: 'formsubmit',
     formEndpoint: '',
     /* CV: reemplaza el PDF en assets/cv/ (mismo nombre) o cambia la ruta. Vacío = botón oculto */
-    cv: 'assets/cv/cv-javier-velasquez.pdf',   // ⚠ el PDF actual es temporal
+    cv: 'assets/cv/cv-javier-velasquez.pdf',
     /* Redes: icon = linkedin | whatsapp | instagram | behance | dribbble | x. url vacía = no se muestra */
     socials: [
       { label: 'WhatsApp +57 312 514 5151', icon: 'whatsapp', url: 'https://wa.me/573125145151' },
